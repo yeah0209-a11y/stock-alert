@@ -127,7 +127,7 @@ const TABS = [
   { key: "in_disposal", label: "🔒 處置中",
     desc: "目前正在處置(分盤撮合、需預收款券)或明天開始處置的股票。" },
   { key: "attention", label: "👀 今日注意",
-    desc: "證交所今天公布的注意股與原因。" },
+    desc: "證交所、櫃買中心今天公布的注意股與原因(上市+上櫃)。" },
 ];
 let DATA = null, current = localStorageGet("tab") || "ops";
 let HOLD = null, HOLD_SHA = null, CLOSED_SHA = null;   // 從 GitHub 讀到的持股

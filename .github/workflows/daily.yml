@@ -23,6 +23,10 @@ on:
         description: "強制重跑(今天已經跑過也重跑、會再發一次 LINE)"
         type: boolean
         default: false
+      no_line:
+        description: "只更新網站,不發 LINE"
+        type: boolean
+        default: false
 
 concurrency:
   group: daily
@@ -49,6 +53,7 @@ jobs:
         env:
           LINE_CHANNEL_ACCESS_TOKEN: ${{ secrets.LINE_CHANNEL_ACCESS_TOKEN }}
           FORCE: ${{ inputs.force && '1' || '' }}
+          NO_LINE: ${{ inputs.no_line && '1' || '' }}
         run: python fetch_data.py
 
       - name: 存回最新資料

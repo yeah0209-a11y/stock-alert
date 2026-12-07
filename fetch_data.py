@@ -79,7 +79,9 @@ CHIP_JSON = ROOT / "data" / "chip_cache.json"    # 融資餘額、集保大戶�
 TW = timezone(timedelta(hours=8))
 
 # ---- 資料來源網址 ----
-TWSE_NOTICE = "https://openapi.twse.com.tw/v1/announcement/notice"        # 上市 今日注意股
+# 上市今日注意股:openapi 的 announcement/notice 現在只回傳空白資料 → 改用證交所網頁查詢(2026-12-07)
+TWSE_NOTICE = "https://www.twse.com.tw/rwd/zh/announcement/notice"
+TPEX_NOTICE = "https://www.tpex.org.tw/openapi/v1/tpex_trading_warning_information"   # 上櫃今日注意股
 TWSE_NOTETRANS = "https://openapi.twse.com.tw/v1/announcement/notetrans"  # 上市 注意累計次數異常(快進處置)
 TWSE_PUNISH = "https://openapi.twse.com.tw/v1/announcement/punish"        # 上市 處置股
 TWSE_DAY_ALL = "https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL"  # 上市 每日收盤
@@ -404,19 +406,33 @@ def load_twse_near_disposal():
     return out
 
 
-def load_twse_attention():
-    """上市:今日注意股"""
+def _strip_html(t):
+    return re.sub(r"<[^>]+>", " ", str(t or "")).replace("  ", " ").strip()
+
+
+def load_twse_attention(today=None):
+    """上市+上櫃:今日公布的注意股"""
+    today = today or today_tw()
     out = []
-    for r in get_json(TWSE_NOTICE, "twse_notice") or []:
-        code = (r.get("Code") or "").strip()
-        if not keep_code(code):
+    js = get_json(TWSE_NOTICE, "twse_notice", params={
+        "querytype": "1", "stockNo": "", "selectType": "", "startDate": f"{today:%Y%m%d}",
+        "endDate": f"{today:%Y%m%d}", "sortKind": "STKNO", "response": "json"})
+    if isinstance(js, dict) and js.get("stat") == "OK":
+        f = js.get("fields") or []
+        for r in js.get("data") or []:
+            x = dict(zip(f, r))
+            code = str(x.get("證券代號", "")).strip()
+            if not keep_code(code):
+                continue
+            out.append({"code": code, "name": str(x.get("證券名稱", "")).strip(), "market": "上市",
+                        "count": x.get("累計次數"), "info": _strip_html(x.get("注意交易資訊")), "date": str(today)})
+    roc = f"{today.year - 1911}{today:%m%d}"
+    for r in get_json(TPEX_NOTICE, "tpex_notice") or []:
+        code = str(r.get("SecuritiesCompanyCode", "")).strip()
+        if not keep_code(code) or str(r.get("Date", "")).strip() != roc:
             continue
-        out.append({
-            "code": code, "name": (r.get("Name") or "").strip(), "market": "上市",
-            "count": r.get("NumberOfAnnouncement"),
-            "info": (r.get("TradingInfoForAttention") or "").strip(),
-            "date": str(roc_to_date(r.get("Date")) or ""),
-        })
+        out.append({"code": code, "name": str(r.get("CompanyName", "")).strip(), "market": "上櫃",
+                    "count": None, "info": _strip_html(r.get("TradingInformation")), "date": str(today)})
     return out
 
 
@@ -536,7 +552,7 @@ def build(today: date, cal=None):
     just_released = [x for x in just_released if x["code"] not in active]
 
     near = [enrich(x) for x in load_twse_near_disposal() if x["code"] not in active]
-    attention = [enrich(x) for x in load_twse_attention()]
+    attention = [enrich(x) for x in load_twse_attention(today)]
 
     # ---------------- 操作訊號 ----------------
     signals, holdings_st, levels = [], [], {}
