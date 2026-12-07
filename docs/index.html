@@ -112,6 +112,8 @@ const TABS = [
     desc: "權證小哥原文:籌碼有主力 + 整理後布林帶寬窄(≤5%)往上翹(上軌斜率≥1%)→ 開布林買進,離開上軌可部分停利;帶寬寬(≥20%)時主力買超,下軌是好買點。布林 20 日、2 倍標準差。主力 = 外資+投信近 5 日買超(代替)。" },
   { key: "chip4", label: "🔼 上上下下",
     desc: "權證小哥:大戶(400張以上)上、主力上、散戶(100張以下)下、融資下。散戶減少但融資增加、或大戶增加融資也增加 = 主力融資。主力用法人代替;集保每週更新。範圍:20 日均量 ≥500 張或有個股期。" },
+  { key: "fubis", label: "📚 菲比斯",
+    desc: "菲比斯《菲式思考》第 5 章示範的 XQ 內建策略(官方免費資料可做的 14 個),條件照書上原文。書上規則:訊號出現就進場、固定抱 N 個交易日(多數 60 天)出場,不設停損。我們用 2023 年以後的資料重新驗證(隔天開盤買、扣成本),✅ 通過的才會出現在每晚 LINE。" },
   { key: "etf", label: "🟦 0050",
     desc: "你的 0050 策略:收盤 < 布林下緣(20日, 2σ)且成交量 ≥ 前 20 日均量 2 倍 → 隔天開盤買小型0050期貨;30 天內不重複。" },
   { key: "stats", label: "📊 處置統計",
@@ -161,7 +163,9 @@ async function load() {
 function render() {
   const count = k => k === "ops" ? (DATA.signals || []).length : k === "stats" ? ""
     : k === "bb" ? (DATA.bb_open || []).length + (DATA.bb_wide || []).length
-    : k === "chip4" ? (DATA.chip4_pos || []).length : k === "etf" ? ((DATA.etf0050 || {}).signal ? "!" : "")
+    : k === "chip4" ? (DATA.chip4_pos || []).length
+    : k === "fubis" ? Object.values(DATA.fubis || {}).reduce((a, v) => a + (v.hits || []).filter(h => h.new).length, 0)
+    : k === "etf" ? ((DATA.etf0050 || {}).signal ? "!" : "")
     : (DATA[k] || []).length;
   document.getElementById("tabs").innerHTML = TABS.map(t =>
     `<button class="${t.key === current ? "on" : ""}" onclick="pick('${t.key}')">${t.label}<span class="n">${count(t.key)}</span></button>`
@@ -172,6 +176,7 @@ function render() {
   if (current === "bb") { document.getElementById("main").innerHTML = renderBB(tab); return; }
   if (current === "chip4") { document.getElementById("main").innerHTML = renderChip4(tab); return; }
   if (current === "etf") { document.getElementById("main").innerHTML = renderEtf(tab); return; }
+  if (current === "fubis") { document.getElementById("main").innerHTML = renderFubis(tab); return; }
   const items = DATA[current] || [];
   let html = "";
   if (DATA.errors && DATA.errors.length) html += `<div class="err">⚠️ 部分資料抓取失敗:${esc(DATA.errors.join(";"))}</div>`;
@@ -328,6 +333,33 @@ function renderChip4(tab) {
   const p = DATA.chip4_pos || [], n = DATA.chip4_neg || [];
   html += `<h2>🔼 上上下下(${p.length})</h2>` + (p.length ? p.slice(0, 40).map(chipCard).join("") : `<div class="note" style="margin:0 4px">沒有符合的股票</div>`);
   html += `<h2>🔽 下下上上・要小心(${n.length})</h2>` + (n.length ? n.slice(0, 20).map(chipCard).join("") : `<div class="note" style="margin:0 4px">沒有符合的股票</div>`);
+  return html;
+}
+function renderFubis(tab) {
+  let html = `<div class="desc">${tab.desc}</div>`;
+  if (DATA.fubis_note) html += `<div class="note" style="margin:0 4px 8px">${esc(DATA.fubis_note)}</div>`;
+  const all = Object.values(DATA.fubis || {});
+  if (!all.length) return html + `<div class="empty">資料準備中</div>`;
+  all.sort((a, b) => (b.pass - a.pass) || ((b.hits || []).filter(h => h.new).length - (a.hits || []).filter(h => h.new).length));
+  if (DATA.fubis_bt_period) html += `<div class="note" style="margin:0 4px 8px">驗證期間 ${esc(DATA.fubis_bt_period)}(隔天開盤買、第 N 天收盤賣、扣國泰手續費與證交稅)</div>`;
+  all.forEach(v => {
+    const b = v.bt || {}, nh = (v.hits || []).filter(h => h.new), old = (v.hits || []).filter(h => !h.new);
+    const st = b.n == null ? "⏳ 尚未回測" : v.pass ? "✅ 驗證通過" : "❌ 未通過";
+    const btTxt = b.n ? `${b.n} 筆、勝率 ${b.win}%、平均 ${pct(b.avg)}、中位數 ${pct(b.median)}、最差 ${b.worst}%` : "—";
+    const chip = h => `<a class="tag ${h.new ? "hot" : ""}" href="https://tw.stock.yahoo.com/quote/${h.code}" target="_blank" rel="noopener">${esc(h.code)} ${esc(h.name)} ${h.close}</a>`;
+    html += `<div class="card op"><div class="row"><div><span class="code">${esc(v.id)}</span><span class="name">${esc(v.name)}</span></div>
+      <div class="price"><div class="p">${st}</div></div></div>
+      <div class="lines">
+        <div><b>條件</b>${esc(v.rule)}</div>
+        ${v.note ? `<div><b>解讀</b>${esc(v.note)}</div>` : ""}
+        <div><b>出場</b>進場後第 ${v.days} 個交易日收盤賣(書上規則,不設停損)</div>
+        <div><b>書上</b>${esc(v.book)}(2008~2023,XQ)</div>
+        <div><b>2023 起</b>${btTxt}</div>
+        <div><b>今天新出現(${nh.length})</b>${nh.length ? `<div class="tags">${nh.slice(0, 30).map(chip).join("")}</div>` : "無"}</div>
+        ${old.length ? `<div><b>持續符合(${old.length})</b><div class="tags">${old.slice(0, 20).map(chip).join("")}${old.length > 20 ? "…" : ""}</div></div>` : ""}
+        ${nh[0] ? `<div class="note">今天的訊號:${esc(nh[0].entry)} 開盤買、${esc(nh[0].exit)} 收盤賣</div>` : ""}
+      </div></div>`;
+  });
   return html;
 }
 function renderEtf(tab) {

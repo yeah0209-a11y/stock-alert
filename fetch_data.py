@@ -615,6 +615,45 @@ def build(today: date, cal=None):
             import traceback
             traceback.print_exc()
             errors.append(f"策略掃描失敗:{type(ex).__name__} {ex}")
+    # ---------------- 菲比斯《菲式思考》XQ 策略 ----------------
+    scan["fubis"] = {}
+    if ENABLE_SIGNALS and not DEMO_DIR:
+        try:
+            import fubis as FB
+            import fundamentals as FD
+            import instdb
+            # 1) 更新基本面與法人資料庫(只抓新的)
+            FD.update_info()
+            FD.update_revenue(today, max_new=3)
+            FD.update_quarterly(today, max_new=2)
+            FD.update_val(today, cal, max_new=2)
+            inst_today = (json.loads(INST_JSON.read_text(encoding="utf-8")) if INST_JSON.exists() else {}).get(str(today))
+            if inst_today and not instdb.path(today).exists():
+                import pandas as pd
+                instdb.path(today).parent.mkdir(parents=True, exist_ok=True)
+                pd.DataFrame([(c, *v) for c, v in inst_today.items()], columns=["code", "fi", "it", "tot"]).to_csv(
+                    instdb.path(today), index=False, compression="gzip")
+            # 2) 今天的訊號
+            if (FD.FUND / "q").exists() and len(list((FD.FUND / "q").glob("*.csv"))) >= 8:
+                Pf = FB.load_prices(cal, today, start=today - timedelta(days=560))
+                inst_all = instdb.load(str(today - timedelta(days=30)))
+                Ff = FB.build_features(Pf, inst_all)
+                sg = FB.conditions(Ff)
+                sg["333"] = FB.fix_333(Ff, sg["333"].iloc[-3:].reindex(sg["333"].index, fill_value=False))
+                hits = FB.today_hits(Ff, sg, today, cal, Pf)
+                bt_path = ROOT / "docs" / "fubis_bt.json"
+                bt = json.loads(bt_path.read_text(encoding="utf-8")) if bt_path.exists() else {}
+                for k, meta in FB.STRATS.items():
+                    b = (bt.get("strats") or {}).get(k, {})
+                    scan["fubis"][k] = {**meta, "id": k, "hits": hits.get(k, []), "bt": b, "pass": bool(b.get("pass"))}
+                scan["fubis_bt_period"] = bt.get("period")
+            else:
+                scan["fubis_note"] = "基本面資料庫回補中,完成後才會有訊號"
+        except Exception as ex:  # noqa: BLE001
+            import traceback
+            traceback.print_exc()
+            errors.append(f"菲比斯策略失敗:{type(ex).__name__} {ex}")
+
     for lst in (scan["bb_open"], scan["bb_wide"], scan["chip4_pos"], scan["chip4_neg"]):
         for x in lst:
             x["watch"] = x["code"] in WATCHLIST
@@ -733,6 +772,14 @@ def line_message(data):
         for x in cp[:5]:
             sm = "散戶累積中" if x["small_chg"] is None else f"散戶{x['small_chg']:+.2f}%"
             lines.append(f"・{x['code']} {x['name']} 大戶{x['big_chg']:+.2f}% {sm} 法人{x['main']:+,}張 融資{x['margin_chg']:+,}張{(' ' + x['tag']) if x['tag'] else ''}")
+    fb = [v for v in (data.get("fubis") or {}).values() if v.get("pass") and any(h.get("new") for h in v.get("hits", []))]
+    if fb:
+        lines += ["", "📚 菲比斯 XQ 策略・今天新出現(2023 起驗證通過的才列)"]
+        for v in fb:
+            nh = [h for h in v["hits"] if h.get("new")]
+            names = "、".join(f"{h['code']}{h['name']}" for h in nh[:4])
+            more = f" 等 {len(nh)} 檔" if len(nh) > 4 else ""
+            lines.append(f"・{v['id']} {v['name']}:{names}{more}(抱 {v['days']} 天)")
     section("🔥 快進處置", data["near_disposal"])
     section("🚪 快出關", data["releasing_soon"], lambda x: f" 剩{x['days_left']}天")
     section("🆕 剛出關", data["just_released"], lambda x: f" 出關{x['days_since']}天")

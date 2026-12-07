@@ -120,7 +120,13 @@ def build_features(P, inst):
     # ---------- 季報(季 × 股)----------
     Q = FD.load_quarterly()
     Q["qi"] = Q["y"] * 4 + Q["s"] - 1
-    qp = lambda k: Q.pivot_table(index="qi", columns="code", values=k, aggfunc="last").reindex(columns=codes)
+    qis = sorted(Q["qi"].unique())
+
+    def qp(k):
+        if k not in Q.columns:
+            return pd.DataFrame(np.nan, index=qis, columns=codes)
+        x = Q.pivot_table(index="qi", columns="code", values=k, aggfunc="last", dropna=False)
+        return x.reindex(index=qis, columns=codes).astype(float)
     eps_q, op_q, rev_q, ni_q = qp("eps_q"), qp("op_q"), qp("rev_q"), qp("ni_q")
     gp_q, ocf_q = qp("gp_q"), qp("ocf_q")
     cash, ta, ca, cl, ncl, cap = qp("cash"), qp("ta"), qp("ca"), qp("cl"), qp("ncl"), qp("cap")
@@ -324,13 +330,16 @@ def today_hits(F, sigs, today, cal, P):
             out[k] = []
             continue
         codes = sig.columns[sig.loc[d].values]
+        i = sig.index.get_loc(d)
+        prev = sig.iloc[i - 1] if i > 0 else None
         rows = []
         exit_day = today
         for _ in range(STRATS[k]["days"]):
             exit_day = cal.next(exit_day)
         for c in codes:
             rows.append({"code": c, "name": P["names"].get(c, ""), "close": round(float(F["close"].at[d, c]), 2),
-                         "entry": str(cal.next(today)), "exit": str(exit_day)})
-        rows.sort(key=lambda x: x["code"])
+                         "entry": str(cal.next(today)), "exit": str(exit_day),
+                         "new": bool(prev is None or not prev.get(c, False))})
+        rows.sort(key=lambda x: (not x["new"], x["code"]))
         out[k] = rows
     return out

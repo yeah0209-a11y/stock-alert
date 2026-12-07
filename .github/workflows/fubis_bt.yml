@@ -1,0 +1,23 @@
+# 菲比斯策略回測(手動執行;回補資料完成後跑一次,之後每月 1 日自動跑)
+name: 菲比斯策略回測
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 2 1 * *"
+permissions:
+  contents: write
+jobs:
+  bt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install requests pandas numpy
+      - run: python fubis_backtest.py
+      - run: |
+          git config user.name "stock-alert-bot"; git config user.email "actions@users.noreply.github.com"
+          git add docs/fubis_bt.json
+          git diff --cached --quiet || git commit -m "菲比斯策略回測"
+          for i in 1 2 3 4 5; do git pull --rebase -q origin main && git push -q && break; sleep 20; done
