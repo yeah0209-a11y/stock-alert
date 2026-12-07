@@ -12,6 +12,7 @@ import fetch_data as F
 import fundamentals as FD
 import scanners as SC
 import strategy as S
+from datetime import date as _d
 
 TW = timezone(timedelta(hours=8))
 today = datetime.now(TW).date()
@@ -23,6 +24,9 @@ if what == "fund":
     FD.update_revenue(today, max_new=500)
     FD.update_val(today, cal, max_new=500)
     FD.update_quarterly(today, max_new=100)
+elif what == "inst":
+    import instdb
+    instdb.backfill(date(2022, 6, 1), today - timedelta(days=1), cal, F.get_json)
 elif what == "prices":
     SC.backfill(date(2022, 1, 3), today - timedelta(days=1), cal, F.get_json)
 print("errors:", F.errors[:10])
