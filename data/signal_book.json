@@ -1,0 +1,67 @@
+{
+ "open": [
+  {
+   "strat": "處置做法一",
+   "code": "6908",
+   "name": "宏碁遊戲-創",
+   "side": "long",
+   "instrument": "現股",
+   "release": "2026-12-11",
+   "daytrade": false,
+   "signal_date": "2026-12-07",
+   "entry_date": "2026-12-08",
+   "entry_price": null
+  },
+  {
+   "strat": "寬通道下軌",
+   "code": "6552",
+   "name": "易華電",
+   "side": "long",
+   "stop_low": null,
+   "signal_date": "2026-12-07",
+   "entry_date": "2026-12-08",
+   "entry_price": null
+  },
+  {
+   "strat": "寬通道下軌",
+   "code": "2357",
+   "name": "華碩",
+   "side": "long",
+   "stop_low": null,
+   "signal_date": "2026-12-07",
+   "entry_date": "2026-12-08",
+   "entry_price": null
+  },
+  {
+   "strat": "寬通道下軌",
+   "code": "8093",
+   "name": "保銳",
+   "side": "long",
+   "stop_low": null,
+   "signal_date": "2026-12-07",
+   "entry_date": "2026-12-08",
+   "entry_price": null
+  },
+  {
+   "strat": "寬通道下軌",
+   "code": "6869",
+   "name": "雲豹能源",
+   "side": "long",
+   "stop_low": null,
+   "signal_date": "2026-12-07",
+   "entry_date": "2026-12-08",
+   "entry_price": null
+  },
+  {
+   "strat": "寬通道下軌",
+   "code": "2376",
+   "name": "技嘉",
+   "side": "long",
+   "stop_low": null,
+   "signal_date": "2026-12-07",
+   "entry_date": "2026-12-08",
+   "entry_price": null
+  }
+ ],
+ "closed": []
+}
