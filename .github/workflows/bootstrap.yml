@@ -2,13 +2,15 @@
 name: 回補歷史資料
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: [".github/workflows/bootstrap.yml"]
+    inputs:
+      job:
+        description: "fund / prices / all"
+        default: "all"
 permissions:
   contents: write
 jobs:
   fund:
+    if: ${{ inputs.job != 'prices' }}
     runs-on: ubuntu-latest
     timeout-minutes: 300
     steps:
@@ -25,6 +27,7 @@ jobs:
           git diff --cached --quiet || git commit -m "回補基本面資料"
           for i in 1 2 3 4 5; do git pull --rebase -q origin main && git push -q && break; sleep 20; done
   prices:
+    if: ${{ inputs.job != 'fund' }}
     runs-on: ubuntu-latest
     timeout-minutes: 340
     steps:

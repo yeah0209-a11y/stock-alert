@@ -275,13 +275,18 @@ def update_val(today: date, cal, max_new=120, log=print):
     while (y, m) <= (today.year, today.month):
         p = d / f"{y}{m:02d}.csv"
         first = date(y, m, 1)
-        while not cal.is_trading(first):
-            first += timedelta(days=1)
         if first <= today and not p.exists() and got < max_new:
-            df = fetch_val(first)
-            if df is not None:
-                df.to_csv(p, index=False)
-                got += 1
+            # 月初幾天可能是假日(行事曆只有今年的假日)→ 往後試到抓到為止,最多 8 天
+            for _ in range(8):
+                if first > today:
+                    break
+                if first.weekday() < 5:
+                    df = fetch_val(first)
+                    if df is not None:
+                        df.to_csv(p, index=False)
+                        got += 1
+                        break
+                first += timedelta(days=1)
         m += 1
         if m > 12:
             y, m = y + 1, 1
