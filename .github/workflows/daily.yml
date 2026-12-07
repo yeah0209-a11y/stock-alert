@@ -64,5 +64,5 @@ jobs:
           git reset -q data/holdings.json data/closed.json 2>/dev/null || true
           git diff --cached --quiet || git commit -m "更新資料 $(cat data/last_run.txt 2>/dev/null)"
           # App 可能剛寫入 data/holdings.json,先同步再推送
-          git pull --rebase origin main
+          git pull --rebase -X theirs origin main || (git rebase --abort; git pull --no-rebase -X ours origin main)
           git push

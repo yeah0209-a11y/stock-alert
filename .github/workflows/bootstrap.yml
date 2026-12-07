@@ -22,10 +22,7 @@ jobs:
       - name: 存檔
         if: always()
         run: |
-          git config user.name "stock-alert-bot"; git config user.email "actions@users.noreply.github.com"
-          git add data/fund
-          git diff --cached --quiet || git commit -m "回補基本面資料"
-          for i in 1 2 3 4 5; do git pull --rebase -q origin main && git push -q && break; sleep 20; done
+          bash scripts_save.sh data/fund "回補基本面資料"
   prices:
     if: ${{ inputs.job != 'fund' }}
     runs-on: ubuntu-latest
@@ -35,11 +32,9 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.11"}
       - run: pip install requests pandas numpy
-      - run: timeout 19800 python bootstrap.py prices || true
-      - name: 存檔
-        if: always()
+      - name: 逐年回補,每年存一次
         run: |
-          git config user.name "stock-alert-bot"; git config user.email "actions@users.noreply.github.com"
-          git add data/daily
-          git diff --cached --quiet || git commit -m "回補歷史股價"
-          for i in 1 2 3 4 5; do git pull --rebase -q origin main && git push -q && break; sleep 20; done
+          for Y in 2022 2023 2024 2025 2026; do
+            timeout 5400 python bootstrap.py prices $Y || true
+            bash scripts_save.sh data/daily "回補歷史股價 $Y"
+          done

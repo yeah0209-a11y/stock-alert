@@ -28,5 +28,7 @@ elif what == "inst":
     import instdb
     instdb.backfill(date(2022, 6, 1), today - timedelta(days=1), cal, F.get_json)
 elif what == "prices":
-    SC.backfill(date(2022, 1, 3), today - timedelta(days=1), cal, F.get_json)
+    y = int(sys.argv[2]) if len(sys.argv) > 2 else None
+    s, e = (date(y, 1, 1), min(date(y, 12, 31), today - timedelta(days=1))) if y else (date(2022, 1, 3), today - timedelta(days=1))
+    SC.backfill(s, e, cal, F.get_json)
 print("errors:", F.errors[:10])
