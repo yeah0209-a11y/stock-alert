@@ -1,0 +1,42 @@
+# 一次性回補歷史資料(手動執行;可重複執行,只補缺的)
+name: 回補歷史資料
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/bootstrap.yml"]
+permissions:
+  contents: write
+jobs:
+  fund:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install requests pandas numpy lxml html5lib beautifulsoup4
+      - run: python bootstrap.py fund
+      - name: 存檔
+        if: always()
+        run: |
+          git config user.name "stock-alert-bot"; git config user.email "actions@users.noreply.github.com"
+          git add data/fund
+          git diff --cached --quiet || git commit -m "回補基本面資料"
+          for i in 1 2 3 4 5; do git pull --rebase -q origin main && git push -q && break; sleep 20; done
+  prices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install requests pandas numpy
+      - run: timeout 19800 python bootstrap.py prices || true
+      - name: 存檔
+        if: always()
+        run: |
+          git config user.name "stock-alert-bot"; git config user.email "actions@users.noreply.github.com"
+          git add data/daily
+          git diff --cached --quiet || git commit -m "回補歷史股價"
+          for i in 1 2 3 4 5; do git pull --rebase -q origin main && git push -q && break; sleep 20; done

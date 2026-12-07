@@ -101,6 +101,11 @@ def fetch_day(d: date, get_json):
     if isinstance(js, dict) and js.get("stat") == "OK":
         for t in js.get("tables") or []:
             f = t.get("fields") or []
+            if "指數" in f and "收盤指數" in f:          # 加權指數(算 Beta、大盤用),代號記成 IX0001
+                for r in t.get("data") or []:
+                    if str(r[0]).strip() == "發行量加權股價指數":
+                        rows["IX0001"] = {"name": "加權指數", "open": None, "high": None, "low": None,
+                                          "close": _f(r[f.index("收盤指數")]), "volume": 0}
             if "證券代號" in f and "收盤價" in f:
                 ix = {k: f.index(k) for k in ("證券代號", "證券名稱", "成交股數", "開盤價", "最高價", "最低價", "收盤價") if k in f}
                 for r in t.get("data") or []:
@@ -137,7 +142,7 @@ def fetch_day(d: date, get_json):
                            "high": _f(r[i_h]) if i_h is not None else None,
                            "low": _f(r[i_l]) if i_l is not None else None,
                            "close": close, "volume": (_f(r[i_v]) if i_v is not None else 0) or 0}
-    tp_ok = sum(1 for c in rows if c >= "1000") > 0 and isinstance(tp, dict) and bool(tp.get("tables"))
+    tp_ok = isinstance(tp, dict) and bool(tp.get("tables"))
     if not tp_ok:
         log_missing_tpex.append(str(d))
     return rows if (tw_ok and tp_ok) else {}      # 上櫃沒抓到就不存,下次再補(避免資料庫缺上櫃)
@@ -146,28 +151,67 @@ def fetch_day(d: date, get_json):
 log_missing_tpex = []
 
 
+NODATA = STORE / "_nodata.txt"     # 抓過但沒有資料的日子(颱風假、過年等),不再重抓
+KEEP_FILE_DAYS = 1600              # 資料庫保留約 4 年多(菲比斯策略回測要用)
+
+
+def _nodata():
+    return set(NODATA.read_text().split()) if NODATA.exists() else set()
+
+
+def _mark_nodata(d):
+    STORE.mkdir(parents=True, exist_ok=True)
+    with open(NODATA, "a") as f:
+        f.write(f"{d:%Y%m%d}\n")
+
+
+def backfill(start: date, end: date, cal, get_json, max_days=2000, log=print):
+    """補抓 start~end 之間缺的交易日(一次性回補歷史用)"""
+    nd, d, got, tried = _nodata(), start, 0, 0
+    while d <= end and tried < max_days:
+        if cal.is_trading(d) and not day_path(d).exists() and f"{d:%Y%m%d}" not in nd:
+            tried += 1
+            rows = fetch_day(d, get_json)
+            if rows:
+                save_day(d, rows)
+                got += 1
+            elif d < date.today() - timedelta(days=3):
+                _mark_nodata(d)
+            time.sleep(3)
+            if tried % 50 == 0:
+                log(f"  回補進度 {d} 成功 {got}/{tried}")
+        d += timedelta(days=1)
+    log(f"股價回補 {start}~{end}:成功 {got} 天(嘗試 {tried})")
+
+
 def update_store(today: date, today_rows: dict, cal, get_json, log=print):
     """存今天,並補抓最近 KEEP_DAYS 個交易日裡缺的日子"""
-    if today_rows:
+    full = fetch_day(today, get_json)       # 證交所 MI_INDEX(含加權指數);抓不到才用 STOCK_DAY_ALL
+    if full:
+        save_day(today, full)
+    elif today_rows:
         save_day(today, today_rows)
     days, d = [], cal.prev(today)
     while len(days) < KEEP_DAYS - 1:
         days.append(d)
         d = cal.prev(d)
-    missing = [d for d in sorted(days) if not day_path(d).exists()]
+    nd = _nodata()
+    missing = [d for d in sorted(days) if not day_path(d).exists() and f"{d:%Y%m%d}" not in nd]
     fetched = 0
     for d in missing[-MAX_FETCH_PER_RUN:]:
         rows = fetch_day(d, get_json)
         if rows:
             save_day(d, rows)
             fetched += 1
+        elif d < today - timedelta(days=3):
+            _mark_nodata(d)
         time.sleep(3)
     if missing:
         log(f"資料庫:缺 {len(missing)} 天,這次補了 {fetched} 天")
-    # 刪掉很舊的檔(保留 400 天,約一年半;要更久可以改這裡)
+    # 刪掉很舊的檔
     for p in STORE.glob("*/*.csv.gz"):
         try:
-            if (today - date(int(p.name[:4]), int(p.name[4:6]), int(p.name[6:8]))).days > 400:
+            if (today - date(int(p.name[:4]), int(p.name[4:6]), int(p.name[6:8]))).days > KEEP_FILE_DAYS:
                 p.unlink()
         except ValueError:
             pass
@@ -220,7 +264,7 @@ def scan_bollinger(P, today: date, inst, ssf=()):
     bw = (up - lo) / ma
     vol = P["volume"]
     for code in c.columns:
-        if code.startswith("00"):          # ETF 不算(小哥講的是個股)
+        if code.startswith("00") or not code.isdigit():          # ETF、指數不算(小哥講的是個股)
             continue
         cl, u, l, m = c[code].iloc[-1], up[code].iloc[-1], lo[code].iloc[-1], ma[code].iloc[-1]
         u0, m0, bw0, bw1 = up[code].iloc[-2], ma[code].iloc[-2], bw[code].iloc[-2], bw[code].iloc[-1]
@@ -272,7 +316,7 @@ def scan_chip4(P, inst, chip_cache, ssf=()):
         return pos, neg, {"weeks": len(wk), "small_weeks": len(wk_s), "margin_days": len(md), "inst_days": len(idays)}
     vol20 = P["volume"].iloc[-20:].mean() / 1000
     for code in P["close"].columns:
-        if code.startswith("00"):
+        if code.startswith("00") or not code.isdigit():
             continue
         if not (code in ssf or (vol20.get(code, 0) or 0) >= CHIP_MIN_VOL):
             continue

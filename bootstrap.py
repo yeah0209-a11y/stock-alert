@@ -1,0 +1,28 @@
+# -*- coding: utf-8 -*-
+"""
+一次性回補歷史資料(在 GitHub 上手動執行「回補歷史資料」)
+  python bootstrap.py fund     → 公司資料、月營收(2019~)、季報(2019~)、每月估值快照
+  python bootstrap.py prices   → 每日股價(2022/01 ~ 今天)
+可以重複執行:已經有的檔案會跳過,只補缺的。
+"""
+import sys
+from datetime import date, datetime, timedelta, timezone
+
+import fetch_data as F
+import fundamentals as FD
+import scanners as SC
+import strategy as S
+
+TW = timezone(timedelta(hours=8))
+today = datetime.now(TW).date()
+cal = S.Calendar(F.load_holidays())
+what = sys.argv[1] if len(sys.argv) > 1 else "fund"
+
+if what == "fund":
+    FD.update_info()
+    FD.update_revenue(today, max_new=500)
+    FD.update_val(today, cal, max_new=500)
+    FD.update_quarterly(today, max_new=100)
+elif what == "prices":
+    SC.backfill(date(2022, 1, 3), today - timedelta(days=1), cal, F.get_json)
+print("errors:", F.errors[:10])
