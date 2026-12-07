@@ -107,7 +107,7 @@
 <script>
 const TABS = [
   { key: "ops", label: "📋 今日操作",
-    desc: "v5 小哥原版:🔴 先處理要出場的持股,再看 🟢 明天可進場。S=小型個股期(做法一/做法三當沖)、B=現股做法一(出關前低接)。做法一:+10% 停利、收盤跌破月線停損、出關日開盤賣。主力以「法人買超」代替(分點資料要付費)。每筆 10% 資金、最多 5 檔。" },
+    desc: "v5 小哥原版:🔴 先看出場提醒(系統自動追蹤每個訊號,不用告訴它你買了什麼),再看 🟢 明天可進場。S=小型個股期(做法一/做法三當沖)、B=現股做法一(出關前低接)。做法一:+10% 停利、收盤跌破月線停損、出關日開盤賣。主力以「法人買超」代替(分點資料要付費)。每筆 10% 資金、最多 5 檔。" },
   { key: "bb", label: "📈 開布林",
     desc: "權證小哥原文:籌碼有主力 + 整理後布林帶寬窄(≤5%)往上翹(上軌斜率≥1%)→ 開布林買進,離開上軌可部分停利;帶寬寬(≥20%)時主力買超,下軌是好買點。布林 20 日、2 倍標準差。主力 = 外資+投信近 5 日買超(代替)。" },
   { key: "chip4", label: "🔼 上上下下",
@@ -402,22 +402,34 @@ function renderOps(tab) {
   let html = "";
   if (DATA.errors && DATA.errors.length) html += `<div class="err">⚠️ 部分資料抓取失敗:${esc(DATA.errors.join(";"))}</div>`;
   html += `<div class="desc">${tab.desc}</div>`;
-  if (!localStorageGet("gh_token")) html += `<div class="note" style="margin:0 4px 10px">💡 要使用「我有買/已賣出」,請先按右上角 ⚙️ 設定 GitHub 金鑰。</div>`;
   html += `<div class="btns" style="margin:0 0 6px"><button class="btn ghost" id="rtbtn" onclick="runRealtime()">⚡ 即時價差(盤中按)</button></div>`;
   if (RT && RT.time) html += `<div class="note" style="margin:0 4px 6px">上次即時檢查:${esc(RT.time)}</div>`;
   if (DATA.cost) { const c = DATA.cost;
     html += `<div class="note" style="margin:0 4px 6px">💰 國泰 2.8 折、最低 1 元:${c.amount.toLocaleString()} 元一買一賣 = 手續費 ${c.fee_each}×2 + 證交稅 ${c.tax} = ${c.total} 元(${c.pct}%)</div>`; }
-  const hs = myHoldings();
-  const reds = hs.filter(h => h.level === "red"), yel = hs.filter(h => h.level !== "red");
-  html += `<h2>🔴 持股要處理(${reds.length})</h2>`;
-  html += reds.length ? reds.map(holdCard).join("") : `<div class="note" style="margin:0 4px">沒有需要出場的持股</div>`;
+  const T = DATA.tracker || {}, ex = T.exits || [], op = T.open || [];
+  html += `<h2>🔴 出場提醒(${ex.length})</h2>`;
+  html += ex.length ? ex.map(trkCard).join("") : `<div class="note" style="margin:0 4px">今天沒有訊號符合出場條件</div>`;
   const sig = DATA.signals || [];
-  html += `<h2>🟢 明天可進場(${sig.length})</h2>`;
+  html += `<h2>🟢 處置股・明天可進場(${sig.length})</h2>`;
   html += sig.length ? sig.map(sigCard).join("") : `<div class="note" style="margin:0 4px">今天沒有符合條件的訊號</div>`;
-  html += `<h2>🟡 持有中(${yel.length} / ${DATA.max_positions || 10})</h2>`;
-  html += yel.length ? yel.map(holdCard).join("") : `<div class="note" style="margin:0 4px">目前沒有持股</div>`;
+  html += `<h2>📋 追蹤中的訊號(${op.length})</h2><div class="note" style="margin:0 4px 6px">所有策略發出的進場訊號都會自動追蹤,出場條件到了會出現在上面並發 LINE。報酬以隔天開盤價為進場價計算。</div>`;
+  html += op.length ? op.map(trkCard).join("") : `<div class="note" style="margin:0 4px">目前沒有追蹤中的訊號</div>`;
+  const cl = (T.closed || []).slice().reverse().slice(0, 15);
+  if (cl.length) html += `<h2>✅ 最近出場</h2>` + cl.map(trkCard).join("");
   html += `<div class="legend">回測:2024/01~2026/11 處置股 ・ 本工具僅供提醒,非投資建議</div>`;
   return html;
+}
+
+function trkCard(a) {
+  const pnl = a.pnl == null ? "" : `<span class="${a.pnl >= 0 ? "up" : "down"}">${a.pnl >= 0 ? "+" : ""}${a.pnl}%</span>`;
+  return `<div class="card op"><div class="row"><div><a href="https://tw.stock.yahoo.com/quote/${encodeURIComponent(a.code)}" target="_blank" rel="noopener"><span class="code">${esc(a.code)}</span><span class="name">${esc(a.name)}</span></a></div>
+    <div class="price"><div class="c">${a.close != null ? num(a.close) : a.last_close != null ? num(a.last_close) : ""}</div><div class="p">${pnl}</div></div></div>
+    <div class="tags"><span class="tag">${esc(a.strat)}</span>${a.partial ? `<span class="tag hot">部分停利</span>` : ""}</div>
+    <div class="lines">
+      <div><b>訊號</b>${esc(a.signal_date)} 出現,${esc(a.entry_date)} 開盤進場${a.entry_price ? ",進場價 " + a.entry_price : ""}</div>
+      ${a.reason ? `<div class="alert">→ ${esc(a.reason)}:${esc(a.when)}</div>` : ""}
+      ${a.release ? `<div><b>出關</b>${esc(a.release)}</div>` : ""}${a.exit_day ? `<div><b>預定出場</b>${esc(a.exit_day)} 收盤</div>` : ""}
+    </div></div>`;
 }
 
 function extraLines(x) {
@@ -457,7 +469,7 @@ function sigCard(x, i) {
       ${extraLines(x)}
     </div>
     ${x.strategy === "做法一" ? `<div class="bt">📈 小哥原版回測(月線停損+10%停利+出關日賣,現股+法人買超):勝率 58.9%、每筆平均 +1.94%;新制 21 筆勝率 57%、+1.20%</div>` : ""}
-    ${x.held ? "" : `<div class="btns"><button class="btn buy" onclick="openBuy(${x.rank})">我有${side === "空" ? "空" : "買"}</button></div>`}
+
   </div>`;
 }
 

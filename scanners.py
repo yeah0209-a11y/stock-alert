@@ -233,7 +233,7 @@ def panel(today: date, cal, n=KEEP_DAYS):
     names = allf.sort_values("date").groupby("code")["name"].last().to_dict()
     def wide(col):
         return allf.pivot_table(index="date", columns="code", values=col, aggfunc="last").sort_index()
-    return {"close": wide("close"), "high": wide("high"), "low": wide("low"),
+    return {"close": wide("close"), "open": wide("open"), "high": wide("high"), "low": wide("low"),
             "volume": wide("volume"), "names": names}
 
 

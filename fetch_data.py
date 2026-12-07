@@ -665,6 +665,25 @@ def build(today: date, cal=None):
         lst.sort(key=sort_key)
     releasing.sort(key=lambda x: (x["days_left"], sort_key(x)))
 
+    # ---------------- 訊號追蹤:記住每個進場訊號,符合出場條件就提醒 ----------------
+    trk = {"open": [], "exits": [], "added": []}
+    if ENABLE_SIGNALS and not DEMO_DIR:
+        try:
+            import scanners as SC
+            import tracker as TK
+            book = TK.load()
+            Pt = SC.panel(today, cal)
+            inst_t = json.loads(INST_JSON.read_text(encoding="utf-8")) if INST_JSON.exists() else {}
+            trk["exits"] = TK.check_exits(book, today, cal, Pt, inst_t)
+            trk["added"] = TK.add_signals(book, today, cal, {"signals": signals, **scan})
+            TK.save(book)
+            trk["open"] = book["open"]
+            trk["closed"] = book["closed"][-30:]
+        except Exception as ex:  # noqa: BLE001
+            import traceback
+            traceback.print_exc()
+            errors.append(f"訊號追蹤失敗:{type(ex).__name__} {ex}")
+
     data = {
         "updated": datetime.now(TW).strftime("%Y-%m-%d %H:%M") if not DEMO_TODAY else f"{today} 18:30",
         "date": str(today),
@@ -679,6 +698,7 @@ def build(today: date, cal=None):
         "max_positions": MAX_POSITIONS,
         "cost": __import__("market_extra").cost_example(COST_EXAMPLE_AMOUNT, FEE_DISCOUNT, MIN_FEE),
         **scan,
+        "tracker": trk,
         "errors": errors,
         "settings": {"release_soon_days": RELEASE_SOON_DAYS, "just_released_days": JUST_RELEASED_DAYS},
     }
@@ -704,13 +724,13 @@ def line_message(data):
     if os.environ.get("LINE_PREFIX"):
         lines.insert(0, os.environ["LINE_PREFIX"])
 
-    reds = [h for h in data.get("holdings", []) if h["level"] == "red"]
-    if reds:
-        lines += ["", f"🔴 持股要處理({len(reds)})"]
-        for h in reds:
-            lines.append(f"・{h['code']} {h['name']}({h.get('strategy')} {h.get('instrument')})")
-            for a in h["alerts"]:
-                lines.append(f"   → {a}")
+    ex = (data.get("tracker") or {}).get("exits") or []
+    if ex:
+        lines += ["", f"🔴 出場提醒({len(ex)})"]
+        for a in ex:
+            pnl = f",進場價 {a['entry_price']}、目前 {a['pnl']:+.1f}%" if a.get("pnl") is not None else ""
+            lines.append(f"・{a['code']} {a['name']}【{a['strat']}】{a['reason']}{pnl}")
+            lines.append(f"   → {a['when']}")
     sig = data.get("signals", [])
     if sig:
         lines += ["", f"🟢 明天可進場(依優先順序,{len(sig)})"]
@@ -729,6 +749,9 @@ def line_message(data):
                 lines.append(f"   籌碼:{x['chips_text']}")
         if len(sig) > 8:
             lines.append(f"…另有 {len(sig) - 8} 檔,請開 App")
+    nopen = len((data.get("tracker") or {}).get("open") or [])
+    if nopen:
+        lines += ["", f"📋 追蹤中的訊號 {nopen} 筆(出場條件到了會再通知,明細在 App)"]
     yel = [h for h in data.get("holdings", []) if h["level"] != "red"]
     if yel:
         lines += ["", f"🟡 持有中({len(yel)})"]
