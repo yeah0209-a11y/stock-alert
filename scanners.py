@@ -112,7 +112,12 @@ def fetch_day(d: date, get_json):
                                "high": _f(r[ix["最高價"]]), "low": _f(r[ix["最低價"]]),
                                "close": close, "volume": _f(r[ix["成交股數"]]) or 0}
     tw_ok = len(rows) > 500
-    tp = get_json(TPEX_DAILY, "tpex_daily", params={"date": f"{d:%Y/%m/%d}", "id": "", "response": "json"})
+    tp = None
+    for _ in range(3):      # 櫃買常常逾時 → 最多試 3 次
+        tp = get_json(TPEX_DAILY, "tpex_daily", params={"date": f"{d:%Y/%m/%d}", "id": "", "response": "json"})
+        if isinstance(tp, dict) and tp.get("tables"):
+            break
+        time.sleep(5)
     if isinstance(tp, dict):
         for t in tp.get("tables") or []:
             f = [str(x).strip() for x in (t.get("fields") or [])]
@@ -132,7 +137,13 @@ def fetch_day(d: date, get_json):
                            "high": _f(r[i_h]) if i_h is not None else None,
                            "low": _f(r[i_l]) if i_l is not None else None,
                            "close": close, "volume": (_f(r[i_v]) if i_v is not None else 0) or 0}
-    return rows if tw_ok else {}
+    tp_ok = sum(1 for c in rows if c >= "1000") > 0 and isinstance(tp, dict) and bool(tp.get("tables"))
+    if not tp_ok:
+        log_missing_tpex.append(str(d))
+    return rows if (tw_ok and tp_ok) else {}      # 上櫃沒抓到就不存,下次再補(避免資料庫缺上櫃)
+
+
+log_missing_tpex = []
 
 
 def update_store(today: date, today_rows: dict, cal, get_json, log=print):

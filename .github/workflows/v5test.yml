@@ -35,3 +35,24 @@ jobs:
           for p in (f[0], f[-1]):
               t = gzip.open(p, "rt").read().splitlines(); print(p, len(t), t[:3])
           EOF
+      - name: 診斷
+        run: |
+          python - <<'EOF2'
+          import json, glob, gzip, pandas as pd
+          from datetime import date
+          import strategy as S, scanners as SC, fetch_data as F
+          cal = S.Calendar(F.load_holidays())
+          inst = json.load(open("data/inst_cache.json"))
+          for p in sorted(glob.glob("data/daily/*/*.csv.gz")):
+              df = pd.read_csv(p, dtype={"code": str})
+              print(p[-15:-7], len(df), "上櫃樣本3293:", "3293" in set(df.code), "6488:", "6488" in set(df.code))
+          d = date(2026, 12, 7)
+          for _ in range(8):
+              P = SC.panel(d, cal)
+              a, b = SC.scan_bollinger(P, d, inst)
+              c = P["close"]; ma = c.rolling(20).mean(); sd = c.rolling(20).std(ddof=0); up = ma + 2*sd; bw = (4*sd/ma)
+              n_narrow = int((bw.iloc[-2] <= 0.05).sum()); n_tilt = int(((up.iloc[-1]/up.iloc[-2]-1) >= 0.01).sum()); n_brk = int((c.iloc[-1] > up.iloc[-1]).sum())
+              n_all3 = int(((bw.iloc[-2] <= 0.05) & ((up.iloc[-1]/up.iloc[-2]-1) >= 0.01) & (c.iloc[-1] > up.iloc[-1])).sum())
+              print(d, "窄", n_narrow, "翹", n_tilt, "破上軌", n_brk, "三項", n_all3, "開布林", len(a), [x["code"] for x in a[:5]], "寬下軌", len(b))
+              d = cal.prev(d)
+          EOF2
