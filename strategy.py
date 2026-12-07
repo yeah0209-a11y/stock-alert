@@ -1,30 +1,30 @@
 # -*- coding: utf-8 -*-
 """
-處置股操作訊號(根據權證小哥處置股規則 + 2024~2026 回測)
+處置股操作訊號 v5「小哥原版」(2026-12-07)
 =========================================================
-v4(2026-11-24 回測調整,樣本外與新制分開驗證):
-  做法一  出關前低接  : 上升月線 + 深蹲蓄力/浪子回頭 → 隔天開盤買,不設停利,收盤破月線×0.90 停損,出關日開盤賣
-                        現股要「勝率分數」≥3(有個股期/法人買超/累犯/第二次處置/上市/處置中量縮,6 項)
-  做法二  出關前一天買: 第二次處置,處置最後一天收盤前買,出關日開盤賣 → 新制(5天處置)回測沒有優勢,預設停用
-  做法三  出關日開小高空: 只做小型個股期。處置期間有漲,出關日開盤比昨收高 0~5% 才空,
-                        抱到「出關後第1天」收盤回補;收盤比放空價高 5% 就停損
-  做法四  處置首日買  : 明天開始處置 + 法人近5日買超 + 大盤站上月線 → 處置第一天開盤買,出關前2天收盤賣
+使用者要求:完全照權證小哥公開講過的條件,不自己加優化(v4 的優化已移除)。
+出處見 Project 文件《權證小哥處置股做法_原始紀錄》第一、二、四、八節。
 
-優先級(使用者指定:小型個股期最優先、一般個股期先不做、現股只做多):
-  S  小型個股期:做法一、做法三、做法四
-  A  現股:做法四
-  B  現股:做法一(勝率分數 ≥3)
-同一級內:勝率分數高的排前面 → 法人近5日買超 → 做法一離停損越遠越前面
+  做法一  出關前低接(小哥:上升月線是定海神針、回後買上漲、浪子回頭)
+          進場:處置前站上月線、月線上升、出現「浪子回頭」(回檔到月線)或「深蹲蓄力」(短線大跌超過一根跌停),
+                主力沒有倒貨(免費資料用「法人近5日買超」代替主力)→ 隔天 9:00 開盤買
+          出場:+10% 停利(小哥:回檔精準介入賺 10% 價差);收盤跌破月線就出場(小哥賣出原則);
+                出關日 9:00 開盤賣(小哥:出關日多半開高走低)
+  做法三  出關日開小高空(小哥:近期常見開小高就立刻下殺)
+          只做小型個股期:處置期間有漲、出關日開盤比昨收高 0~5% → 開盤空,當天收盤前回補(當沖)
+  做法二  出關前一天買(接風行情):新制回測沒有優勢 → 預設停用(只顯示,不出訊號)
+  已移除:v4 做法四(處置首日買)、★勝率分數、不設停利、留倉放空 —— 都不是小哥的做法
+
+部位(小哥:總投資部位不超過資金 5 成;搶反彈資金分 10 份):每筆 10%,最多 5 檔
+優先級:S 小型個股期 → B 現股;同級內法人買超多的排前面
 """
 from datetime import date, timedelta
 import math
 
 import pandas as pd
 
-TARGET = None          # 做法一不設停利(v3 是 10%;回測停利會砍掉大賺的單)
-STOP_K = 0.90          # 收盤跌破 月線 × 0.90 停損(v3 是 0.95)
-M1_MIN_SCORE = 3       # 現股做法一要的最低勝率分數
-M3_STOP = 0.05         # 做法三:收盤比放空價高 5% 就回補
+TARGET = 0.10          # 做法一 +10% 停利(小哥原話)
+STOP_K = 1.00          # 收盤跌破月線就出場(小哥原則,不加緩衝)
 NEW_REGIME_FROM = date(2026, 8, 10)   # 處置新制(處置 5 天)
 ENABLE_M2_NEW = False  # 新制下做法二回測沒有優勢 → 不出訊號
 RECID_DAYS = 90        # 上次出關 90 天內又被處置 = 累犯
@@ -32,7 +32,7 @@ MA_N = 20
 GAP_MAX = 0.05         # 做法三:出關日開盤最多比昨收高 5%
 
 TIER_ORDER = {"S": 0, "A": 1, "B": 2}
-STRAT_ORDER = {"做法一": 0, "做法三": 1, "做法四": 2, "做法二": 3}
+STRAT_ORDER = {"做法一": 0, "做法三": 1, "做法二": 3}
 
 
 def is_second(measure: str) -> bool:
@@ -152,7 +152,7 @@ def levels_for(px: pd.DataFrame, today: date):
     c = px["Close"]
     ma = c.rolling(MA_N).mean()
     s19 = c.iloc[-(MA_N - 1):].sum()
-    # 明天收盤價 P 要滿足 P < 0.95 × (s19 + P) / 20 才算破線 → P < 0.95·s19 / (20 − 0.95)
+    # 明天收盤價 P 要滿足 P < K × (s19 + P) / 20 才算破線 → P < K·s19 / (20 − K);v5 的 K = 1(跌破月線)
     stop_next = STOP_K * s19 / (MA_N - STOP_K)
     return {
         "date": px.index[-1].date(), "close": float(c.iloc[-1]),
@@ -213,7 +213,6 @@ def build_signals(today, cal, episodes, prices, inst, small, signaled, ssf=(), t
         it5 = w[1] if w else None
         is_small = ep["code"] in small
         second = ep["second_from"] is not None and ep["second_from"] <= n1
-        score, factors = score_factors(ep, ep["code"] in ssf or is_small, tot5, second, vol_ratio)
         base = {"code": ep["code"], "name": ep["name"], "market": ep["market"],
                 "instrument": "小型個股期" if is_small else "現股",
                 "small_contract": small.get(ep["code"]), "second": second,
@@ -221,18 +220,9 @@ def build_signals(today, cal, episodes, prices, inst, small, signaled, ssf=(), t
                 "close": r2(lv["close"]), "ma20": r2(lv["ma20"]),
                 "start": str(ep["start"]), "end": str(ep["end"]), "release": str(ep["release"]),
                 "inst5": tot5, "it5": it5, "episode": ep["key"], "entry_day": str(n1),
-                "score": score, "factors": factors, "recid": ep.get("recid"), "new_regime": ep.get("new_regime")}
+                "recid": ep.get("recid"), "new_regime": ep.get("new_regime")}
 
-        # ---------- 做法四:明天開始處置(今天公告)→ 處置第一天開盤買,出關前2天收盤賣
-        if n1 == ep["start"]:
-            if ep["total_days"] >= 3 and tot5 is not None and tot5 > 0 and tw_ok:
-                exit_day = cal.prev(ep["end"])
-                out.append({**base, "strategy": "做法四", "side": "long", "tier": "S" if is_small else "A",
-                            "title": "處置首日買",
-                            "entry": f"{n1:%m/%d}(處置第1天)9:00 開盤買進",
-                            "exit": f"{exit_day:%m/%d}(出關前2天)13:25~13:30 收盤前賣出",
-                            "stop": "不設停損,每檔最多用 1/10 資金(回測最差約 −36%)", "target": None,
-                            "exit_day": str(exit_day)})
+        if n1 == ep["start"]:        # 明天才開始處置:v5 沒有對應的做法(做法四已移除)
             continue
 
         # ---------- 做法二:明天是處置最後一天
@@ -248,36 +238,37 @@ def build_signals(today, cal, episodes, prices, inst, small, signaled, ssf=(), t
         # ---------- 做法三:明天出關(小型個股期當沖空)
         if is_small and today == ep["end"] and lv["close"] > pre_close:
             lo, hi = lv["close"], lv["close"] * (1 + GAP_MAX)
-            n2 = cal.next(n1)
             out.append({**base, "strategy": "做法三", "side": "short", "tier": "S",
-                        "title": "出關日開小高放空",
+                        "title": "出關日開小高放空(當沖)",
                         "entry": f"{n1:%m/%d} 開盤價在 {lo:.2f} 以上、{hi:.2f} 以下才放空(開平盤、開低或開太高都不做)",
-                        "exit": f"{n2:%m/%d}(出關後第1天)13:30~13:45 收盤前回補",
-                        "stop": f"{n1:%m/%d} 收盤比放空價高 {M3_STOP:.0%} 以上就在收盤前回補(回測最差約 −13%)",
-                        "target": None, "short_range": [r2(lo), r2(hi)], "exit_day": str(n2)})
+                        "exit": f"{n1:%m/%d} 當天 13:30~13:45 收盤前回補(當沖,不留倉)",
+                        "stop": "小哥沒有公開固定 % 停損;進場理由是「開高走低」,開盤後不跌反漲、理由消失就回補",
+                        "target": None, "short_range": [r2(lo), r2(hi)], "exit_day": str(n1), "daytrade": True})
 
         # ---------- 做法一:出關前低接(隔天開盤買,隔天不能是出關日)
         if n1 < ep["release"] and not signaled.get(ep["key"]) and pre_close > pre_ma and lv["ma_up"]:
             prev5 = hist["Close"].iloc[-6:-1]
             hi5 = float(prev5.max()) if len(prev5) else lv["close"]
-            langzi = lv["low"] <= lv["ma20"] * 1.02 and lv["close"] >= lv["ma20"] * 0.98
-            squat = lv["close"] / hi5 - 1 <= -0.10 and lv["close"] >= lv["ma20"] * 0.95
+            # 浪子回頭(處置神器官方說明:快速回檔月線)— 今天最低碰到月線附近(2% 內),收盤仍在月線上
+            langzi = lv["low"] <= lv["ma20"] * 1.02 and lv["close"] >= lv["ma20"]
+            # 深蹲蓄力(官方說明:短線大跌超過一根跌停板=10%)— 收盤仍守月線(跌破月線就是出場訊號,不能進)
+            squat = lv["close"] / hi5 - 1 <= -0.10 and lv["close"] >= lv["ma20"]
             if langzi or squat:
-                ok = True if is_small else score >= M1_MIN_SCORE
+                ok = tot5 is not None and tot5 > 0      # 主力沒有倒貨(法人代替主力)
                 signaled[ep["key"]] = True     # 不論有沒有通過法人條件,這段處置的第一個訊號就用掉了(同回測)
                 if ok:
                     est = lv["close"]
                     out.append({**base, "strategy": "做法一", "side": "long", "tier": "S" if is_small else "B",
                                 "title": "出關前低接(" + ("深蹲蓄力" if squat else "浪子回頭") + ")",
                                 "entry": f"{n1:%m/%d} 9:00 開盤買進",
-                                "exit": f"{ep['release']:%m/%d} 出關日 9:00 開盤賣出(不設停利,讓獲利跑)",
-                                "target": None,
-                                "stop": f"收盤跌破月線×{STOP_K:.2f} 就賣;明天的停損收盤價約 {lv['stop_next']:.2f}(每天更新)",
+                                "exit": f"買進後掛 +10% 限價賣單;沒成交就在 {ep['release']:%m/%d} 出關日 9:00~9:05 開盤賣出",
+                                "target": "買進價 × 1.10(成交後在 App 按「我有買」會算出價格)",
+                                "stop": f"收盤跌破月線就賣;明天的停損收盤價約 {lv['stop_next']:.2f}(每天更新)",
                                 "stop_next": r2(lv["stop_next"]),
                                 "room": (lv["close"] - lv["stop_next"]) / lv["close"]})
 
     def key(x):
-        return (TIER_ORDER[x["tier"]], -(x.get("score") or 0), STRAT_ORDER[x["strategy"]],
+        return (TIER_ORDER[x["tier"]], STRAT_ORDER[x["strategy"]], -(x.get("inst5") or 0),
                 0 if (x.get("inst5") or 0) > 0 else 1, -(x.get("room") or 0))
     out.sort(key=key)
     for i, x in enumerate(out, 1):
@@ -318,16 +309,14 @@ def holding_status(h, today, cal, episodes, prices):
     if s == "做法三":
         exit_day = date.fromisoformat(h["exit_day"]) if h.get("exit_day") else cal.next(ed)
         st["exit_day"] = str(exit_day)
-        if h.get("daytrade"):      # v3 的當沖單
+        if h.get("daytrade") or exit_day == ed:      # v5(小哥原版)= 當沖
             if ed < today or (ed == today and traded_today):
-                red("當沖單應該已經回補,若已回補請按「已回補」")
-        elif today >= exit_day:
+                red("當沖單應該已經在收盤前回補,若已回補請按「已回補」")
+        elif today >= exit_day:     # v4 時期留倉的舊單
             red(f"{exit_day:%m/%d} 收盤前應該已經回補,若已回補請按「已回補」")
-        elif ed == today and lv and traded_today and entry and lv["close"] >= entry * (1 + M3_STOP):
-            red(f"今天收盤 {lv['close']:.2f} 比放空價高 {M3_STOP:.0%} 以上 → 應該已在收盤前停損回補")
         elif cal.next(today) == exit_day:
             red(f"明天 {exit_day:%m/%d} 13:30~13:45 收盤前回補")
-    elif s == "做法四":
+    elif s == "做法四":       # v4 舊持股(v5 已不出這個訊號)
         exit_day = date.fromisoformat(h["exit_day"]) if h.get("exit_day") else (cal.prev(ep["end"]) if ep else None)
         st["exit_day"] = str(exit_day) if exit_day else None
         if exit_day and today >= exit_day:

@@ -39,8 +39,8 @@ SEND_WHEN_EMPTY = False
 # 你額外知道有個股期的股票代號(自動抓期交所名單失敗時會用到)
 EXTRA_SSF_CODES = []
 
-# 最多同時持有幾檔(每檔用 1/10 資金)。持股滿了,B 級訊號會標示「已滿倉,建議略過」
-MAX_POSITIONS = 10
+# 最多同時持有幾檔(每檔用 1/10 資金;小哥:總部位不超過資金 5 成 → 最多 5 檔)
+MAX_POSITIONS = 5
 
 # 是否計算操作訊號(做法一/二/三)。False = 只保留原本的處置股雷達
 ENABLE_SIGNALS = True
@@ -204,6 +204,7 @@ def load_prices():
             "chg_pct": round((chg or 0) / prev * 100, 2) if prev else None,
             "open": to_float(r.get("OpeningPrice")), "high": to_float(r.get("HighestPrice")),
             "low": to_float(r.get("LowestPrice")), "volume": to_float(r.get("TradeVolume")),
+            "name": clean_name(r.get("Name") or ""),
         }
     rows = get_json(TPEX_DAY_ALL, "tpex_day_all") or []
     for r in rows if isinstance(rows, list) else []:
@@ -217,6 +218,7 @@ def load_prices():
             "chg_pct": round((chg or 0) / prev * 100, 2) if prev else None,
             "open": to_float(r.get("Open")), "high": to_float(r.get("High")),
             "low": to_float(r.get("Low")), "volume": to_float(r.get("TradingShares")),
+            "name": clean_name(r.get("CompanyName") or r.get("Name") or ""),
         }
     return out
 
@@ -338,7 +340,7 @@ def load_inst(cal, today):
     if DEMO_DIR:
         return cache
     days, d = [], today
-    while len(days) < 12:
+    while len(days) < 20:
         if cal.is_trading(d):
             days.append(d)
         d -= timedelta(days=1)
@@ -372,7 +374,7 @@ def load_inst(cal, today):
         if ok and day:
             cache[k] = day
         _t.sleep(2)
-    keep = sorted(cache)[-15:]
+    keep = sorted(cache)[-22:]
     cache = {k: cache[k] for k in keep}
     INST_JSON.parent.mkdir(parents=True, exist_ok=True)
     INST_JSON.write_text(json.dumps(cache, ensure_ascii=False), encoding="utf-8")
@@ -491,7 +493,7 @@ def save_history(hist):
     HISTORY_JSON.write_text(json.dumps(hist, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
-def build(today: date):
+def build(today: date, cal=None):
     prices = load_prices()
     ssf, small = load_ssf_contracts()
     hist = load_history()
@@ -540,7 +542,7 @@ def build(today: date):
     signals, holdings_st, levels = [], [], {}
     if ENABLE_SIGNALS:
         import strategy as S
-        cal = S.Calendar(load_holidays())
+        cal = cal or S.Calendar(load_holidays())
         past = json.loads(PAST_JSON.read_text(encoding="utf-8")) if PAST_JSON.exists() else []
         episodes = S.merge_episodes(list(hist["disposals"].values()), cal, past)
         holdings = load_holdings()
@@ -591,6 +593,32 @@ def build(today: date):
         hist["b_signaled"] = {k: v for k, v in signaled.items()
                               if date.fromisoformat(k.split("_")[1]) >= today - timedelta(days=90)}
 
+    # ---------------- 全市場資料庫 + 開布林 / 上上下下 / 0050 ----------------
+    scan = {"bb_open": [], "bb_wide": [], "chip4_pos": [], "chip4_neg": [], "chip4_meta": {}, "etf0050": {}}
+    if ENABLE_SIGNALS and not DEMO_DIR:
+        try:
+            import scanners as SC
+            today_rows = {c: v for c, v in prices.items() if re.fullmatch(r"\d{4}", c) and v.get("close")}
+            SC.update_store(today, today_rows, cal, get_json)
+            P = SC.panel(today, cal)
+            inst_all = json.loads(INST_JSON.read_text(encoding="utf-8")) if INST_JSON.exists() else {}
+            chip_all = json.loads(CHIP_JSON.read_text(encoding="utf-8")) if CHIP_JSON.exists() else {}
+            scan["bb_open"], scan["bb_wide"] = SC.scan_bollinger(P, today, inst_all, ssf)
+            scan["chip4_pos"], scan["chip4_neg"], scan["chip4_meta"] = SC.scan_chip4(P, inst_all, chip_all, ssf)
+            e = SC.scan_0050(P, today, hist.get("etf0050_last"))
+            if e.get("signal"):
+                hist["etf0050_last"] = str(today)
+            scan["etf0050"] = e
+            if P is not None:
+                scan["db_days"] = len(P["close"])
+        except Exception as ex:  # noqa: BLE001
+            import traceback
+            traceback.print_exc()
+            errors.append(f"策略掃描失敗:{type(ex).__name__} {ex}")
+    for lst in (scan["bb_open"], scan["bb_wide"], scan["chip4_pos"], scan["chip4_neg"]):
+        for x in lst:
+            x["watch"] = x["code"] in WATCHLIST
+
     def sort_key(x):
         return (not x.get("watch"), not x.get("ssf"), x["code"])
 
@@ -611,6 +639,7 @@ def build(today: date):
         "levels": levels,
         "max_positions": MAX_POSITIONS,
         "cost": __import__("market_extra").cost_example(COST_EXAMPLE_AMOUNT, FEE_DISCOUNT, MIN_FEE),
+        **scan,
         "errors": errors,
         "settings": {"release_soon_days": RELEASE_SOON_DAYS, "just_released_days": JUST_RELEASED_DAYS},
     }
@@ -632,7 +661,7 @@ def fmt(x):
 
 
 def line_message(data):
-    lines = [f"📡 處置股雷達 {data['date']}"]
+    lines = [f"📡 金融雷達 {data['date']}"]
     if os.environ.get("LINE_PREFIX"):
         lines.insert(0, os.environ["LINE_PREFIX"])
 
@@ -684,6 +713,26 @@ def line_message(data):
         if len(items) > limit:
             lines.append(f"…另有 {len(items) - limit} 檔,請開 App 查看")
 
+    e = data.get("etf0050") or {}
+    if e.get("signal"):
+        lines += ["", "🟦 0050 布林下緣爆量 訊號!",
+                  f"   收盤 {e['close']} < 下緣 {e['lower']},量 {e['vol_x']} 倍",
+                  f"   → {e['action']}"]
+    elif e.get("blocked_by_cooldown"):
+        lines += ["", f"🟦 0050 符合條件,但距上次訊號未滿 30 天(還差 {e['cooldown_left']} 天)→ 不買"]
+    bo = data.get("bb_open") or []
+    if bo:
+        lines += ["", f"📈 開布林(小哥:帶寬窄+上軌翹+主力買,{len(bo)})"]
+        for x in bo[:6]:
+            lines.append(f"・{x['code']} {x['name']} {x['close']:g} 帶寬{x['bw_prev']}%→{x['bw']}% 上軌翹{x['tilt']:+.1f}% 法人5日{x['main5']:+,}張")
+        if len(bo) > 6:
+            lines.append(f"…另有 {len(bo) - 6} 檔,請開 App")
+    cp = data.get("chip4_pos") or []
+    if cp:
+        lines += ["", f"🔼 上上下下(大戶上、主力上、散戶下、融資下,{len(cp)})"]
+        for x in cp[:5]:
+            sm = "散戶累積中" if x["small_chg"] is None else f"散戶{x['small_chg']:+.2f}%"
+            lines.append(f"・{x['code']} {x['name']} 大戶{x['big_chg']:+.2f}% {sm} 法人{x['main']:+,}張 融資{x['margin_chg']:+,}張{(' ' + x['tag']) if x['tag'] else ''}")
     section("🔥 快進處置", data["near_disposal"])
     section("🚪 快出關", data["releasing_soon"], lambda x: f" 剩{x['days_left']}天")
     section("🆕 剛出關", data["just_released"], lambda x: f" 出關{x['days_since']}天")
@@ -721,11 +770,29 @@ def send_line(text):
 
 # ======================================================================
 def main():
+    import strategy as S
+    cal = S.Calendar(load_holidays())
     today = today_tw()
-    data, hist = build(today)
+    late = False
+    if not DEMO_TODAY and datetime.now(TW).hour < 15:
+        # GitHub 排程常常延遲到隔天凌晨 → 改成處理「前一個交易日」,不再整天跳過
+        today = cal.prev(today)
+        late = True
+    elif not cal.is_trading(today):
+        print(f"{today} 休市,不執行")
+        return
+    last = ROOT / "data" / "last_run.txt"
+    if not os.environ.get("FORCE") and last.exists() and last.read_text().strip() == str(today):
+        print(f"{today} 已經跑過,跳過(要重跑請在 GitHub 手動執行並勾選 force)")
+        return
+    if late and not os.environ.get("LINE_PREFIX"):
+        os.environ["LINE_PREFIX"] = "【補發】"
+    data, hist = build(today, cal)
     DATA_JSON.parent.mkdir(parents=True, exist_ok=True)
     DATA_JSON.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
     save_history(hist)
+    if not DEMO_DIR:
+        last.write_text(str(today))
 
     text, has_signal = line_message(data)
     print(text)

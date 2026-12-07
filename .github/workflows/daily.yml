@@ -1,19 +1,28 @@
-# 每天自動執行 fetch_data.py,更新手機 App 的資料並發 LINE 推播
-name: 處置股雷達
+# 每天自動執行 fetch_data.py,更新網站資料並發 LINE 推播(v5,2026-12-07)
+#
+# 為什麼之前沒更新:GitHub 自己的排程常延遲 8~12 小時(實際在隔天凌晨 3~7 點才觸發),
+# 舊版規則把「凌晨觸發」當成延遲直接跳過 → 11/25~12/04 全部沒跑。
+#
+# 現在的做法:
+#   1. 主要靠外部「準時鬧鐘」cron-job.org 在 18:40 呼叫下面的 workflow_dispatch(準時)
+#   2. GitHub 自己的排程留著當備援
+#   3. 不論幾點觸發,程式都會算出「該處理哪一個交易日」:15 點前觸發 = 處理前一個交易日並在 LINE 標【補發】
+#   4. 同一個交易日已經跑過就自動跳過(要強制重跑:手動執行時勾選 force)
+name: 金融雷達(每晚)
 
 on:
   schedule:
-    # GitHub 用的是 UTC 時間,台灣時間 = UTC + 8
-    # 週一到週五 台灣時間 18:40 起。GitHub 排程常延遲甚至漏跑,所以排多個備援時間,
-    # 當天成功跑過一次後,其他時間會自動跳過(不會重複推播)
+    # UTC 時間,台灣 = UTC+8;週一到週五 18:40 起的備援時間
     - cron: "40 10 * * 1-5"   # 18:40
-    - cron: "13 11 * * 1-5"   # 19:13
-    - cron: "47 11 * * 1-5"   # 19:47
     - cron: "23 12 * * 1-5"   # 20:23
-    - cron: "7 13 * * 1-5"    # 21:07
     - cron: "41 13 * * 1-5"   # 21:41
-    - cron: "19 14 * * 1-5"   # 22:19
-  workflow_dispatch: # 允許你在 GitHub 網頁或 App 按按鈕手動執行
+    - cron: "19 15 * * 1-5"   # 23:19
+  workflow_dispatch:          # cron-job.org、或你在 GitHub 網頁/App 按按鈕
+    inputs:
+      force:
+        description: "強制重跑(今天已經跑過也重跑、會再發一次 LINE)"
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths: [".github/workflows/daily.yml"]   # 修改排程設定時立刻跑一次
@@ -23,49 +32,36 @@ concurrency:
   cancel-in-progress: false
 
 permissions:
-  contents: write # 允許把更新後的資料存回儲存庫
+  contents: write
 
 jobs:
   run:
     runs-on: ubuntu-latest
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
 
-      - name: 今天跑過就跳過
-        id: guard
-        run: |
-          git fetch -q origin main && git checkout -q origin/main -- data/last_run.txt 2>/dev/null || true
-          T=$(TZ=Asia/Taipei date +%F); H=$(TZ=Asia/Taipei date +%H)
-          if [ "${{ github.event_name }}" = "schedule" ]; then
-            if [ "$(cat data/last_run.txt 2>/dev/null)" = "$T" ]; then echo "今天已經跑過"; echo skip=1 >> $GITHUB_OUTPUT; fi
-            if [ "$H" -lt 15 ]; then echo "排程延遲到隔天才觸發,略過"; echo skip=1 >> $GITHUB_OUTPUT; fi
-          fi
-
       - uses: actions/setup-python@v5
-        if: steps.guard.outputs.skip != '1'
         with:
           python-version: "3.11"
 
       - name: 安裝套件
-        if: steps.guard.outputs.skip != '1'
         run: pip install requests pandas numpy yfinance
 
       - name: 抓資料、計算、推播
-        if: steps.guard.outputs.skip != '1'
         env:
           LINE_CHANNEL_ACCESS_TOKEN: ${{ secrets.LINE_CHANNEL_ACCESS_TOKEN }}
+          FORCE: ${{ (github.event_name == 'push' || inputs.force) && '1' || '' }}
           LINE_PREFIX: ${{ github.event_name == 'push' && '【補發】' || '' }}
-        run: |
-          python fetch_data.py
-          TZ=Asia/Taipei date +%F > data/last_run.txt
+        run: python fetch_data.py
 
       - name: 存回最新資料
-        if: steps.guard.outputs.skip != '1'
         run: |
           git config user.name "stock-alert-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/last_run.txt docs/data.json data/history.json data/inst_cache.json data/chip_cache.json data/ssf_cache.json
-          git diff --cached --quiet || git commit -m "更新資料 $(date -u +%F)"
+          git add data/ docs/data.json
+          git reset -q data/holdings.json data/closed.json 2>/dev/null || true
+          git diff --cached --quiet || git commit -m "更新資料 $(cat data/last_run.txt 2>/dev/null)"
           # App 可能剛寫入 data/holdings.json,先同步再推送
           git pull --rebase origin main
           git push

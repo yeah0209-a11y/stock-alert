@@ -1,0 +1,37 @@
+# v5 測試(只在 v5 分支跑,不發 LINE、不存檔)— 測完會刪掉
+name: v5 測試
+on:
+  push:
+    branches: [v5]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests pandas numpy yfinance
+      - name: 跑一次(不發 LINE)
+        env:
+          NO_LINE: "1"
+          FORCE: "1"
+        run: python fetch_data.py
+      - name: 摘要
+        run: |
+          python - <<'EOF'
+          import json, glob
+          d = json.load(open("docs/data.json"))
+          print("date", d["date"], "updated", d["updated"], "db_days", d.get("db_days"))
+          print("errors", d["errors"])
+          print("signals", [(x["code"], x["strategy"], x["tier"]) for x in d["signals"]])
+          print("bb_open", len(d["bb_open"]), [(x["code"], x["name"], x["bw_prev"], x["tilt"]) for x in d["bb_open"][:10]])
+          print("bb_wide", len(d["bb_wide"]), [(x["code"], x["name"]) for x in d["bb_wide"][:10]])
+          print("chip4", d["chip4_meta"], len(d["chip4_pos"]), len(d["chip4_neg"]), [(x["code"], x["name"], x["tag"]) for x in d["chip4_pos"][:8]])
+          print("etf0050", d["etf0050"])
+          print("daily files", len(glob.glob("data/daily/*/*.csv.gz")))
+          import gzip; f = sorted(glob.glob("data/daily/*/*.csv.gz"))
+          for p in (f[0], f[-1]):
+              t = gzip.open(p, "rt").read().splitlines(); print(p, len(t), t[:3])
+          EOF

@@ -107,7 +107,13 @@
 <script>
 const TABS = [
   { key: "ops", label: "📋 今日操作",
-    desc: "依優先順序:🔴 先處理要出場的持股,再看 🟢 明天可進場的訊號。S=小型個股期、A=現股做法四(處置首日買)、B=現股做法一(出關前低接)。★ = 勝率分數(有個股期/法人買超/累犯/第二次處置/上市/處置中量縮,每項 1 顆)。" },
+    desc: "v5 小哥原版:🔴 先處理要出場的持股,再看 🟢 明天可進場。S=小型個股期(做法一/做法三當沖)、B=現股做法一(出關前低接)。做法一:+10% 停利、收盤跌破月線停損、出關日開盤賣。主力以「法人買超」代替(分點資料要付費)。每筆 10% 資金、最多 5 檔。" },
+  { key: "bb", label: "📈 開布林",
+    desc: "權證小哥原文:籌碼有主力 + 整理後布林帶寬窄(≤5%)往上翹(上軌斜率≥1%)→ 開布林買進,離開上軌可部分停利;帶寬寬(≥20%)時主力買超,下軌是好買點。布林 20 日、2 倍標準差。主力 = 外資+投信近 5 日買超(代替)。" },
+  { key: "chip4", label: "🔼 上上下下",
+    desc: "權證小哥:大戶(400張以上)上、主力上、散戶(100張以下)下、融資下。散戶減少但融資增加、或大戶增加融資也增加 = 主力融資。主力用法人代替;集保每週更新。範圍:20 日均量 ≥500 張或有個股期。" },
+  { key: "etf", label: "🟦 0050",
+    desc: "你的 0050 策略:收盤 < 布林下緣(20日, 2σ)且成交量 ≥ 前 20 日均量 2 倍 → 隔天開盤買小型0050期貨;30 天內不重複。" },
   { key: "stats", label: "📊 處置統計",
     desc: "仿處置神器的三大指標:每個處置階段的平均漲跌幅、紅K機率(收盤>開盤)、開收差幅(收盤比開盤)。2024/01~2026/11 上市櫃處置股。" },
   { key: "near_disposal", label: "🔥 快進處置",
@@ -153,13 +159,19 @@ async function load() {
 }
 
 function render() {
-  const count = k => k === "ops" ? (DATA.signals || []).length : k === "stats" ? "" : (DATA[k] || []).length;
+  const count = k => k === "ops" ? (DATA.signals || []).length : k === "stats" ? ""
+    : k === "bb" ? (DATA.bb_open || []).length + (DATA.bb_wide || []).length
+    : k === "chip4" ? (DATA.chip4_pos || []).length : k === "etf" ? ((DATA.etf0050 || {}).signal ? "!" : "")
+    : (DATA[k] || []).length;
   document.getElementById("tabs").innerHTML = TABS.map(t =>
     `<button class="${t.key === current ? "on" : ""}" onclick="pick('${t.key}')">${t.label}<span class="n">${count(t.key)}</span></button>`
   ).join("");
   const tab = TABS.find(t => t.key === current) || TABS[0];
   if (current === "ops") { document.getElementById("main").innerHTML = renderOps(tab); return; }
   if (current === "stats") { document.getElementById("main").innerHTML = renderStats(tab); return; }
+  if (current === "bb") { document.getElementById("main").innerHTML = renderBB(tab); return; }
+  if (current === "chip4") { document.getElementById("main").innerHTML = renderChip4(tab); return; }
+  if (current === "etf") { document.getElementById("main").innerHTML = renderEtf(tab); return; }
   const items = DATA[current] || [];
   let html = "";
   if (DATA.errors && DATA.errors.length) html += `<div class="err">⚠️ 部分資料抓取失敗:${esc(DATA.errors.join(";"))}</div>`;
@@ -266,6 +278,77 @@ function btLine(x) {
 }
 
 // ======================================================================
+// 開布林 / 上上下下 / 0050
+// ======================================================================
+function sgn(v, d = 0) { return v == null ? "-" : (v > 0 ? "+" : "") + Number(v).toLocaleString(undefined, { maximumFractionDigits: d }); }
+function scanHead(x, right) {
+  const url = `https://tw.stock.yahoo.com/quote/${encodeURIComponent(x.code)}`;
+  let tags = "";
+  if (x.watch) tags += `<span class="tag w">⭐ 觀察名單</span>`;
+  if (x.ssf) tags += `<span class="tag f">有個股期</span>`;
+  return `<div class="row"><div><a href="${url}" target="_blank" rel="noopener"><span class="code">${esc(x.code)}</span><span class="name">${esc(x.name)}</span></a></div>
+    <div class="price"><div class="c">${num(x.close)}</div><div class="p">${right || ""}</div></div></div><div class="tags">${tags}`;
+}
+function bbCard(x) {
+  return `<div class="card op">${scanHead(x, x.bull ? "多頭" : "")}
+    <span class="tag">帶寬 ${x.bw_prev}% → ${x.bw}%</span><span class="tag">上軌翹 ${sgn(x.tilt, 2)}%</span>
+    <span class="tag ${x.bull ? "w" : ""}">月線斜率 ${sgn(x.ma_slope, 2)}%</span></div>
+    <div class="lines">
+      <div><b>主力</b>外資+投信 5 日 ${sgn(x.main5)} 張(代替主力)・今日量 ${sgn(x.vol_lot).replace("+", "")} 張</div>
+      <div><b>布林</b>上軌 ${num(x.upper)} / 月線 ${num(x.ma20)} / 下軌 ${num(x.lower)}</div>
+      <div><b>進場</b>${esc(x.entry)}</div><div><b>停損</b>${esc(x.stop)}</div><div><b>出場</b>${esc(x.exit)}</div>
+    </div></div>`;
+}
+function renderBB(tab) {
+  let html = `<div class="desc">${tab.desc}</div>`;
+  if (DATA.db_days != null && DATA.db_days < 22) html += `<div class="note" style="margin:0 4px 8px">資料庫累積中(目前 ${DATA.db_days} 天,需要 22 天以上才能算布林)</div>`;
+  const a = DATA.bb_open || [], b = DATA.bb_wide || [];
+  html += `<h2>① 帶寬窄 → 開布林(${a.length})</h2>`;
+  html += a.length ? a.map(bbCard).join("") : `<div class="note" style="margin:0 4px">今天沒有符合的股票</div>`;
+  html += `<h2>② 帶寬寬 → 主力買超碰下軌(${b.length})</h2>`;
+  html += b.length ? b.map(bbCard).join("") : `<div class="note" style="margin:0 4px">今天沒有符合的股票</div>`;
+  html += `<div class="legend">條件照權證小哥 CMoney 專欄原文 ・ 僅供提醒,非投資建議</div>`;
+  return html;
+}
+function arrow(v, upGood) { if (v == null) return "⋯"; const up = v > 0; return up ? "⬆️" : v < 0 ? "⬇️" : "➖"; }
+function chipCard(x) {
+  return `<div class="card op">${scanHead(x, x.tag ? esc(x.tag) : "")}</div>
+    <div class="lines">
+      <div><b>大戶</b>${arrow(x.big_chg)} 400張以上 ${x.big}%(週 ${sgn(x.big_chg, 2)}%)</div>
+      <div><b>主力</b>${arrow(x.main)} 外資+投信 ${x.main_days} 日 ${sgn(x.main)} 張(代替主力)</div>
+      <div><b>散戶</b>${arrow(x.small_chg)} 100張以下 ${x.small_chg == null ? "資料累積中(集保每週更新)" : "週 " + sgn(x.small_chg, 2) + "%"}</div>
+      <div><b>融資</b>${arrow(x.margin_chg)} ${x.margin_days} 日 ${sgn(x.margin_chg)} 張</div>
+    </div></div>`;
+}
+function renderChip4(tab) {
+  let html = `<div class="desc">${tab.desc}</div>`;
+  const m = DATA.chip4_meta || {};
+  if (m.week_from) html += `<div class="note" style="margin:0 4px 8px">集保比較:${esc(m.week_from)} → ${esc(m.week_to)}(已累積 ${m.weeks} 週,散戶 ${m.small_weeks} 週)・融資 ${m.margin_days} 天・法人 ${m.inst_days} 天。小哥建議看半年~一年,資料會每週累積。</div>`;
+  else html += `<div class="note" style="margin:0 4px 8px">資料累積中:集保 ${m.weeks || 0} 週、融資 ${m.margin_days || 0} 天(至少要 2 週、2 天)</div>`;
+  const p = DATA.chip4_pos || [], n = DATA.chip4_neg || [];
+  html += `<h2>🔼 上上下下(${p.length})</h2>` + (p.length ? p.slice(0, 40).map(chipCard).join("") : `<div class="note" style="margin:0 4px">沒有符合的股票</div>`);
+  html += `<h2>🔽 下下上上・要小心(${n.length})</h2>` + (n.length ? n.slice(0, 20).map(chipCard).join("") : `<div class="note" style="margin:0 4px">沒有符合的股票</div>`);
+  return html;
+}
+function renderEtf(tab) {
+  const e = DATA.etf0050 || {};
+  let html = `<div class="desc">${tab.desc}</div>`;
+  if (!e.ok) return html + `<div class="note" style="margin:0 4px">${esc(e.msg || "資料累積中")}</div>`;
+  const st = e.signal ? `<div class="alert">🟦 今天有訊號 → ${esc(e.action)}</div>`
+    : e.blocked_by_cooldown ? `<div class="alert">符合條件,但距上次訊號未滿 30 天(還差 ${e.cooldown_left} 天)→ 不買</div>`
+    : `<div class="note">今天沒有訊號</div>`;
+  html += `<div class="card op"><div class="row"><div><span class="code">0050</span><span class="name">元大台灣50</span></div>
+    <div class="price"><div class="c">${num(e.close)}</div><div class="p">${esc(e.date)}</div></div></div>
+    <div class="lines">
+      <div><b>布林下緣</b>${num(e.lower)}(月線 ${num(e.ma20)})・${e.below ? "已跌破 ✅" : "未跌破"}</div>
+      <div><b>成交量</b>前 20 日均量的 ${e.vol_x} 倍 ${e.vol_x >= 2 ? "✅" : "(要 ≥2 倍)"}</div>
+      <div><b>上次訊號</b>${esc(e.last_signal || "無紀錄")}</div>
+      <div><b>規則</b>${esc(e.rule)}</div>
+    </div>${st}</div>`;
+  return html;
+}
+
+// ======================================================================
 // 今日操作
 // ======================================================================
 function num(x, d = 2) { return x == null ? "-" : Number(x).toFixed(d); }
@@ -278,7 +361,7 @@ function myHoldings() {
     if (st[h.id]) return { ...h, ...st[h.id] };
     const lv = (DATA.levels || {})[h.code] || {};
     return { ...h, level: "yellow", alerts: ["剛新增,今晚 18:40 會開始追蹤"],
-      target: null,
+      target: h.strategy === "做法一" && h.side !== "short" ? +(h.entry_price * 1.10).toFixed(2) : null,
       stop_next: h.strategy === "做法一" ? lv.stop_next : null, release: lv.release || h.release_at_buy };
   });
 }
@@ -331,7 +414,7 @@ function sigCard(x, i) {
   if (x.full) tags += `<span class="tag hot">已滿倉,建議略過</span>`;
   return `<div class="card op ${x.held || x.full ? "held" : ""}">
     <div class="row"><div><span class="rank">#${x.rank}</span><span class="tier ${x.tier}">${x.tier}</span><span class="code">${esc(x.code)}</span><span class="name">${esc(x.name)}</span>
-      ${x.score != null ? `<span class="stars">${"★".repeat(x.score)}${"☆".repeat(Math.max(0, 6 - x.score))}</span>` : ""}</div>
+</div>
       <div class="price"><div class="c">${num(x.close)}</div><div class="p">${esc(x.title)}・${side}</div></div></div>
     <div class="tags">${tags}</div>
     <div class="lines">
@@ -341,7 +424,7 @@ function sigCard(x, i) {
       <div><b>出場</b>${esc(x.exit)}</div>
       ${extraLines(x)}
     </div>
-    ${btLine(x)}
+    ${x.strategy === "做法一" ? `<div class="bt">📈 小哥原版回測(月線停損+10%停利+出關日賣,現股+法人買超):勝率 58.9%、每筆平均 +1.94%;新制 21 筆勝率 57%、+1.20%</div>` : ""}
     ${x.held ? "" : `<div class="btns"><button class="btn buy" onclick="openBuy(${x.rank})">我有${side === "空" ? "空" : "買"}</button></div>`}
   </div>`;
 }
@@ -406,7 +489,7 @@ async function doBuy(rank) {
     instrument: x.instrument, small_contract: x.small_contract || null, side: x.side,
     entry_date: document.getElementById("f_date").value, entry_price: price,
     qty: document.getElementById("f_qty").value || null, release_at_buy: x.release, tier: x.tier,
-    exit_day: x.exit_day || null, score: x.score ?? null };
+    exit_day: x.exit_day || null, daytrade: !!x.daytrade };
   try {
     await loadHoldings(true);
     HOLD.push(h);

@@ -88,6 +88,7 @@ def update_chip_cache(path: Path, today: date, get_json):
     cache = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
     cache.setdefault("margin", {})
     cache.setdefault("tdcc", {})
+    cache.setdefault("tdcc_small", {})   # 100 張以下(散戶,持股分級 1~9)
     k = today.isoformat()
     # 融資餘額(張)
     if k not in cache["margin"]:
@@ -117,7 +118,7 @@ def update_chip_cache(path: Path, today: date, get_json):
         r = requests.get(TDCC, params={"id": "1-5"}, headers=UA, timeout=60)
         r.encoding = "utf-8-sig"
         lines = r.text.splitlines()[1:]
-        week = {}
+        week, small = {}, {}
         d0 = None
         for ln in lines:
             p = ln.split(",")
@@ -127,12 +128,17 @@ def update_chip_cache(path: Path, today: date, get_json):
             c, lvl = p[1].strip(), int(p[2])
             if re.fullmatch(r"\d{4}", c) and 12 <= lvl <= 15:   # 400 張以上
                 week[c] = round(week.get(c, 0) + float(p[5]), 2)
+            elif re.fullmatch(r"\d{4}", c) and 1 <= lvl <= 9:  # 100 張以下
+                small[c] = round(small.get(c, 0) + float(p[5]), 2)
         if d0 and week and d0 not in cache["tdcc"]:
             cache["tdcc"][d0] = week
+        if d0 and small and d0 not in cache["tdcc_small"]:
+            cache["tdcc_small"][d0] = small
     except Exception as e:  # noqa: BLE001
         print(f"[警告] 集保資料抓取失敗:{e}")
-    cache["margin"] = {x: cache["margin"][x] for x in sorted(cache["margin"])[-12:]}
-    cache["tdcc"] = {x: cache["tdcc"][x] for x in sorted(cache["tdcc"])[-6:]}
+    cache["margin"] = {x: cache["margin"][x] for x in sorted(cache["margin"])[-21:]}
+    cache["tdcc"] = {x: cache["tdcc"][x] for x in sorted(cache["tdcc"])[-26:]}            # 留半年(小哥建議觀察半年~一年)
+    cache["tdcc_small"] = {x: cache["tdcc_small"][x] for x in sorted(cache["tdcc_small"])[-26:]}
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(cache, ensure_ascii=False), encoding="utf-8")
     return cache
