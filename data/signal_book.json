@@ -10,56 +10,110 @@
    "daytrade": false,
    "signal_date": "2026-12-07",
    "entry_date": "2026-12-08",
-   "entry_price": null
+   "entry_price": 25.6,
+   "last_close": 27.0,
+   "pnl": 5.47
   },
   {
    "strat": "寬通道下軌",
    "code": "6552",
    "name": "易華電",
    "side": "long",
-   "stop_low": null,
+   "stop_low": 15.45,
    "signal_date": "2026-12-07",
    "entry_date": "2026-12-08",
-   "entry_price": null
+   "entry_price": 16.2,
+   "last_close": 16.2,
+   "pnl": 0.0
   },
   {
    "strat": "寬通道下軌",
    "code": "2357",
    "name": "華碩",
    "side": "long",
-   "stop_low": null,
+   "stop_low": 722.0,
    "signal_date": "2026-12-07",
    "entry_date": "2026-12-08",
-   "entry_price": null
+   "entry_price": 740.0,
+   "last_close": 768.0,
+   "pnl": 3.78
   },
   {
    "strat": "寬通道下軌",
    "code": "8093",
    "name": "保銳",
    "side": "long",
-   "stop_low": null,
+   "stop_low": 20.4,
    "signal_date": "2026-12-07",
    "entry_date": "2026-12-08",
-   "entry_price": null
+   "entry_price": 22.7,
+   "last_close": 22.75,
+   "pnl": 0.22
   },
   {
    "strat": "寬通道下軌",
    "code": "6869",
    "name": "雲豹能源",
    "side": "long",
-   "stop_low": null,
+   "stop_low": 48.0,
    "signal_date": "2026-12-07",
    "entry_date": "2026-12-08",
-   "entry_price": null
+   "entry_price": 48.85,
+   "last_close": 50.0,
+   "pnl": 2.35
   },
   {
    "strat": "寬通道下軌",
    "code": "2376",
    "name": "技嘉",
    "side": "long",
-   "stop_low": null,
+   "stop_low": 236.0,
    "signal_date": "2026-12-07",
    "entry_date": "2026-12-08",
+   "entry_price": 240.0,
+   "last_close": 248.0,
+   "pnl": 3.33
+  },
+  {
+   "strat": "寬通道下軌",
+   "code": "8162",
+   "name": "微矽電子-創",
+   "side": "long",
+   "stop_low": null,
+   "signal_date": "2026-12-08",
+   "entry_date": "2026-12-09",
+   "entry_price": null
+  },
+  {
+   "strat": "寬通道下軌",
+   "code": "7786",
+   "name": "東方風能",
+   "side": "long",
+   "stop_low": null,
+   "signal_date": "2026-12-08",
+   "entry_date": "2026-12-09",
+   "entry_price": null
+  },
+  {
+   "strat": "菲比斯722",
+   "code": "1476",
+   "name": "儒鴻",
+   "side": "long",
+   "days": 60,
+   "exit_day": "2027-03-15",
+   "signal_date": "2026-12-08",
+   "entry_date": "2026-12-09",
+   "entry_price": null
+  },
+  {
+   "strat": "菲比斯722",
+   "code": "2501",
+   "name": "國建",
+   "side": "long",
+   "days": 60,
+   "exit_day": "2027-03-15",
+   "signal_date": "2026-12-08",
+   "entry_date": "2026-12-09",
    "entry_price": null
   }
  ],
