@@ -1,20 +1,6 @@
 {
  "open": [
   {
-   "strat": "處置做法一",
-   "code": "6908",
-   "name": "宏碁遊戲-創",
-   "side": "long",
-   "instrument": "現股",
-   "release": "2026-12-11",
-   "daytrade": false,
-   "signal_date": "2026-12-07",
-   "entry_date": "2026-12-08",
-   "entry_price": 25.6,
-   "last_close": 27.0,
-   "pnl": 5.47
-  },
-  {
    "strat": "寬通道下軌",
    "code": "6552",
    "name": "易華電",
@@ -23,8 +9,8 @@
    "signal_date": "2026-12-07",
    "entry_date": "2026-12-08",
    "entry_price": 16.2,
-   "last_close": 16.2,
-   "pnl": 0.0
+   "last_close": 15.8,
+   "pnl": -2.47
   },
   {
    "strat": "寬通道下軌",
@@ -35,8 +21,8 @@
    "signal_date": "2026-12-07",
    "entry_date": "2026-12-08",
    "entry_price": 740.0,
-   "last_close": 768.0,
-   "pnl": 3.78
+   "last_close": 765.0,
+   "pnl": 3.38
   },
   {
    "strat": "寬通道下軌",
@@ -59,8 +45,8 @@
    "signal_date": "2026-12-07",
    "entry_date": "2026-12-08",
    "entry_price": 48.85,
-   "last_close": 50.0,
-   "pnl": 2.35
+   "last_close": 49.8,
+   "pnl": 1.94
   },
   {
    "strat": "寬通道下軌",
@@ -71,28 +57,20 @@
    "signal_date": "2026-12-07",
    "entry_date": "2026-12-08",
    "entry_price": 240.0,
-   "last_close": 248.0,
-   "pnl": 3.33
+   "last_close": 247.5,
+   "pnl": 3.12
   },
   {
    "strat": "寬通道下軌",
    "code": "8162",
    "name": "微矽電子-創",
    "side": "long",
-   "stop_low": null,
+   "stop_low": 39.9,
    "signal_date": "2026-12-08",
    "entry_date": "2026-12-09",
-   "entry_price": null
-  },
-  {
-   "strat": "寬通道下軌",
-   "code": "7786",
-   "name": "東方風能",
-   "side": "long",
-   "stop_low": null,
-   "signal_date": "2026-12-08",
-   "entry_date": "2026-12-09",
-   "entry_price": null
+   "entry_price": 42.2,
+   "last_close": 40.95,
+   "pnl": -2.96
   },
   {
    "strat": "菲比斯722",
@@ -103,7 +81,9 @@
    "exit_day": "2027-03-15",
    "signal_date": "2026-12-08",
    "entry_date": "2026-12-09",
-   "entry_price": null
+   "entry_price": 397.0,
+   "last_close": 389.5,
+   "pnl": -1.89
   },
   {
    "strat": "菲比斯722",
@@ -114,8 +94,173 @@
    "exit_day": "2027-03-15",
    "signal_date": "2026-12-08",
    "entry_date": "2026-12-09",
+   "entry_price": 22.15,
+   "last_close": 22.4,
+   "pnl": 1.13
+  },
+  {
+   "strat": "處置做法一",
+   "code": "6213",
+   "name": "聯茂",
+   "side": "long",
+   "instrument": "現股",
+   "release": "2026-12-17",
+   "daytrade": false,
+   "signal_date": "2026-12-09",
+   "entry_date": "2026-12-10",
+   "entry_price": null
+  },
+  {
+   "strat": "寬通道下軌",
+   "code": "1410",
+   "name": "南染",
+   "side": "long",
+   "stop_low": null,
+   "signal_date": "2026-12-09",
+   "entry_date": "2026-12-10",
+   "entry_price": null
+  },
+  {
+   "strat": "寬通道下軌",
+   "code": "3713",
+   "name": "新晶投控",
+   "side": "long",
+   "stop_low": null,
+   "signal_date": "2026-12-09",
+   "entry_date": "2026-12-10",
+   "entry_price": null
+  },
+  {
+   "strat": "寬通道下軌",
+   "code": "7803",
+   "name": "雲象科技-創",
+   "side": "long",
+   "stop_low": null,
+   "signal_date": "2026-12-09",
+   "entry_date": "2026-12-10",
+   "entry_price": null
+  },
+  {
+   "strat": "寬通道下軌",
+   "code": "7786",
+   "name": "東方風能",
+   "side": "long",
+   "stop_low": null,
+   "signal_date": "2026-12-09",
+   "entry_date": "2026-12-10",
+   "entry_price": null
+  },
+  {
+   "strat": "菲比斯722",
+   "code": "2412",
+   "name": "中華電",
+   "side": "long",
+   "days": 60,
+   "exit_day": "2027-03-16",
+   "signal_date": "2026-12-09",
+   "entry_date": "2026-12-10",
+   "entry_price": null
+  },
+  {
+   "strat": "菲比斯722",
+   "code": "2511",
+   "name": "太子",
+   "side": "long",
+   "days": 60,
+   "exit_day": "2027-03-16",
+   "signal_date": "2026-12-09",
+   "entry_date": "2026-12-10",
+   "entry_price": null
+  },
+  {
+   "strat": "菲比斯722",
+   "code": "3045",
+   "name": "台灣大",
+   "side": "long",
+   "days": 60,
+   "exit_day": "2027-03-16",
+   "signal_date": "2026-12-09",
+   "entry_date": "2026-12-10",
+   "entry_price": null
+  },
+  {
+   "strat": "菲比斯722",
+   "code": "4904",
+   "name": "遠傳",
+   "side": "long",
+   "days": 60,
+   "exit_day": "2027-03-16",
+   "signal_date": "2026-12-09",
+   "entry_date": "2026-12-10",
+   "entry_price": null
+  },
+  {
+   "strat": "菲比斯722",
+   "code": "5522",
+   "name": "遠雄",
+   "side": "long",
+   "days": 60,
+   "exit_day": "2027-03-16",
+   "signal_date": "2026-12-09",
+   "entry_date": "2026-12-10",
+   "entry_price": null
+  },
+  {
+   "strat": "菲比斯722",
+   "code": "5534",
+   "name": "長虹",
+   "side": "long",
+   "days": 60,
+   "exit_day": "2027-03-16",
+   "signal_date": "2026-12-09",
+   "entry_date": "2026-12-10",
+   "entry_price": null
+  },
+  {
+   "strat": "菲比斯722",
+   "code": "5876",
+   "name": "上海商銀",
+   "side": "long",
+   "days": 60,
+   "exit_day": "2027-03-16",
+   "signal_date": "2026-12-09",
+   "entry_date": "2026-12-10",
    "entry_price": null
   }
  ],
- "closed": []
+ "closed": [
+  {
+   "strat": "處置做法一",
+   "code": "6908",
+   "name": "宏碁遊戲-創",
+   "side": "long",
+   "instrument": "現股",
+   "release": "2026-12-11",
+   "daytrade": false,
+   "signal_date": "2026-12-07",
+   "entry_date": "2026-12-08",
+   "entry_price": 25.6,
+   "last_close": 27.0,
+   "pnl": 8.59,
+   "reason": "盤中最高 28.5 已達 +10% 停利價 28.16",
+   "when": "若有掛 +10% 限價單應已成交;沒掛的明天開盤賣",
+   "close": 27.8,
+   "exit_date": "2026-12-09"
+  },
+  {
+   "strat": "寬通道下軌",
+   "code": "7786",
+   "name": "東方風能",
+   "side": "long",
+   "stop_low": 87.5,
+   "signal_date": "2026-12-08",
+   "entry_date": "2026-12-09",
+   "entry_price": 88.2,
+   "reason": "收盤 86.4 跌破進場前低 87.5",
+   "when": "明天開盤賣出",
+   "close": 86.4,
+   "exit_date": "2026-12-09",
+   "pnl": -2.04
+  }
+ ]
 }
