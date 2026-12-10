@@ -56,6 +56,7 @@ COST_EXAMPLE_AMOUNT = 10000
 
 
 import json
+import safejson
 import time
 import os
 import re
@@ -506,7 +507,7 @@ def load_history():
 
 def save_history(hist):
     HISTORY_JSON.parent.mkdir(parents=True, exist_ok=True)
-    HISTORY_JSON.write_text(json.dumps(hist, ensure_ascii=False, indent=1), encoding="utf-8")
+    HISTORY_JSON.write_text(safejson.dumps(hist, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
 def build(today: date, cal=None):
@@ -875,7 +876,7 @@ def main():
         os.environ["LINE_PREFIX"] = "【補發】"
     data, hist = build(today, cal)
     DATA_JSON.parent.mkdir(parents=True, exist_ok=True)
-    DATA_JSON.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
+    DATA_JSON.write_text(safejson.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
     save_history(hist)
     if not DEMO_DIR:
         last.write_text(str(today))

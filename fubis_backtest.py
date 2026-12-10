@@ -27,4 +27,5 @@ for k, sg in sigs.items():
     out["strats"][k] = {**s, "pass": FB.passes(s), "years": years,
                         "recent": t.tail(10).astype(str).to_dict("records") if len(t) else []}
     print(k, FB.STRATS[k]["name"], s, "通過" if FB.passes(s) else "未通過", years)
-json.dump(out, open("docs/fubis_bt.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+import safejson
+open("docs/fubis_bt.json", "w", encoding="utf-8").write(safejson.dumps(out, ensure_ascii=False, indent=1))

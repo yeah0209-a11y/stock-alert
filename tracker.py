@@ -16,6 +16,7 @@
   菲比斯(書上):進場後第 N 個交易日收盤賣
 """
 import json
+import safejson
 from datetime import date
 from pathlib import Path
 
@@ -37,7 +38,7 @@ def load():
 
 def save(book):
     book["closed"] = book["closed"][-KEEP_CLOSED:]
-    BOOK.write_text(json.dumps(book, ensure_ascii=False, indent=1), encoding="utf-8")
+    BOOK.write_text(safejson.dumps(book, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
 def _key(x):

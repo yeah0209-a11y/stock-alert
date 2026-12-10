@@ -7,6 +7,7 @@
   4. 存成 docs/realtime.json(只顯示在 App,不發 LINE)
 """
 import json
+import safejson
 import os
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -81,7 +82,7 @@ def main():
 
     if not cm:
         lines.append("今天沒有訊號,也沒有持股。")
-    (ROOT / "docs" / "realtime.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    (ROOT / "docs" / "realtime.json").write_text(safejson.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     text = "\n".join(lines)[:4900]
     print(text)
     # 使用者只要每天 18:40 那一則推播,即時檢查只更新 App,不發 LINE

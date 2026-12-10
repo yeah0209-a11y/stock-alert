@@ -337,7 +337,10 @@ def today_hits(F, sigs, today, cal, P):
         for _ in range(STRATS[k]["days"]):
             exit_day = cal.next(exit_day)
         for c in codes:
-            rows.append({"code": c, "name": P["names"].get(c, ""), "close": round(float(F["close"].at[d, c]), 2),
+            cl = F["close"].at[d, c]
+            if pd.isna(cl):          # 今天沒成交(暫停交易等)→ 不列
+                continue
+            rows.append({"code": c, "name": P["names"].get(c, ""), "close": round(float(cl), 2),
                          "entry": str(cal.next(today)), "exit": str(exit_day),
                          "new": bool(prev is None or not prev.get(c, False))})
         rows.sort(key=lambda x: (not x["new"], x["code"]))

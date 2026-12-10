@@ -14413,7 +14413,7 @@
     {
      "code": "6662",
      "name": "樂斯科",
-     "close": NaN,
+     "close": null,
      "entry": "2026-12-10",
      "exit": "2027-03-16",
      "new": false
@@ -14437,7 +14437,7 @@
     {
      "code": "6730",
      "name": "常廣",
-     "close": NaN,
+     "close": null,
      "entry": "2026-12-10",
      "exit": "2027-03-16",
      "new": false
@@ -14509,7 +14509,7 @@
     {
      "code": "6855",
      "name": "數泓科",
-     "close": NaN,
+     "close": null,
      "entry": "2026-12-10",
      "exit": "2027-03-16",
      "new": false
@@ -14765,7 +14765,7 @@
     {
      "code": "9929",
      "name": "秋雨",
-     "close": NaN,
+     "close": null,
      "entry": "2026-12-10",
      "exit": "2027-03-16",
      "new": false
