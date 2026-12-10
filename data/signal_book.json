@@ -9,8 +9,8 @@
    "signal_date": "2026-12-07",
    "entry_date": "2026-12-08",
    "entry_price": 16.2,
-   "last_close": 15.8,
-   "pnl": -2.47
+   "last_close": 16.65,
+   "pnl": 2.78
   },
   {
    "strat": "寬通道下軌",
@@ -21,8 +21,8 @@
    "signal_date": "2026-12-07",
    "entry_date": "2026-12-08",
    "entry_price": 740.0,
-   "last_close": 765.0,
-   "pnl": 3.38
+   "last_close": 768.0,
+   "pnl": 3.78
   },
   {
    "strat": "寬通道下軌",
@@ -33,8 +33,8 @@
    "signal_date": "2026-12-07",
    "entry_date": "2026-12-08",
    "entry_price": 22.7,
-   "last_close": 22.75,
-   "pnl": 0.22
+   "last_close": 22.4,
+   "pnl": -1.32
   },
   {
    "strat": "寬通道下軌",
@@ -45,20 +45,8 @@
    "signal_date": "2026-12-07",
    "entry_date": "2026-12-08",
    "entry_price": 48.85,
-   "last_close": 49.8,
-   "pnl": 1.94
-  },
-  {
-   "strat": "寬通道下軌",
-   "code": "2376",
-   "name": "技嘉",
-   "side": "long",
-   "stop_low": 236.0,
-   "signal_date": "2026-12-07",
-   "entry_date": "2026-12-08",
-   "entry_price": 240.0,
-   "last_close": 247.5,
-   "pnl": 3.12
+   "last_close": 53.0,
+   "pnl": 8.5
   },
   {
    "strat": "寬通道下軌",
@@ -69,8 +57,8 @@
    "signal_date": "2026-12-08",
    "entry_date": "2026-12-09",
    "entry_price": 42.2,
-   "last_close": 40.95,
-   "pnl": -2.96
+   "last_close": 41.2,
+   "pnl": -2.37
   },
   {
    "strat": "菲比斯722",
@@ -82,8 +70,8 @@
    "signal_date": "2026-12-08",
    "entry_date": "2026-12-09",
    "entry_price": 397.0,
-   "last_close": 389.5,
-   "pnl": -1.89
+   "last_close": 389.0,
+   "pnl": -2.02
   },
   {
    "strat": "菲比斯722",
@@ -95,8 +83,8 @@
    "signal_date": "2026-12-08",
    "entry_date": "2026-12-09",
    "entry_price": 22.15,
-   "last_close": 22.4,
-   "pnl": 1.13
+   "last_close": 22.85,
+   "pnl": 3.16
   },
   {
    "strat": "處置做法一",
@@ -108,47 +96,57 @@
    "daytrade": false,
    "signal_date": "2026-12-09",
    "entry_date": "2026-12-10",
-   "entry_price": null
+   "entry_price": 552.0,
+   "last_close": 514.0,
+   "pnl": -6.88
   },
   {
    "strat": "寬通道下軌",
    "code": "1410",
    "name": "南染",
    "side": "long",
-   "stop_low": null,
+   "stop_low": 21.2,
    "signal_date": "2026-12-09",
    "entry_date": "2026-12-10",
-   "entry_price": null
+   "entry_price": 21.7,
+   "last_close": 21.5,
+   "pnl": -0.92
   },
   {
    "strat": "寬通道下軌",
    "code": "3713",
    "name": "新晶投控",
    "side": "long",
-   "stop_low": null,
+   "stop_low": 12.5,
    "signal_date": "2026-12-09",
    "entry_date": "2026-12-10",
-   "entry_price": null
+   "entry_price": 13.45,
+   "last_close": 13.9,
+   "pnl": 3.35
   },
   {
    "strat": "寬通道下軌",
    "code": "7803",
    "name": "雲象科技-創",
    "side": "long",
-   "stop_low": null,
+   "stop_low": 10.55,
    "signal_date": "2026-12-09",
    "entry_date": "2026-12-10",
-   "entry_price": null
+   "entry_price": 11.0,
+   "last_close": 11.1,
+   "pnl": 0.91
   },
   {
    "strat": "寬通道下軌",
    "code": "7786",
    "name": "東方風能",
    "side": "long",
-   "stop_low": null,
+   "stop_low": 86.4,
    "signal_date": "2026-12-09",
    "entry_date": "2026-12-10",
-   "entry_price": null
+   "entry_price": 86.0,
+   "last_close": 87.2,
+   "pnl": 1.4
   },
   {
    "strat": "菲比斯722",
@@ -159,7 +157,9 @@
    "exit_day": "2027-03-16",
    "signal_date": "2026-12-09",
    "entry_date": "2026-12-10",
-   "entry_price": null
+   "entry_price": 166.0,
+   "last_close": 169.0,
+   "pnl": 1.81
   },
   {
    "strat": "菲比斯722",
@@ -170,7 +170,9 @@
    "exit_day": "2027-03-16",
    "signal_date": "2026-12-09",
    "entry_date": "2026-12-10",
-   "entry_price": null
+   "entry_price": 7.8,
+   "last_close": 7.81,
+   "pnl": 0.13
   },
   {
    "strat": "菲比斯722",
@@ -181,7 +183,9 @@
    "exit_day": "2027-03-16",
    "signal_date": "2026-12-09",
    "entry_date": "2026-12-10",
-   "entry_price": null
+   "entry_price": 126.5,
+   "last_close": 126.5,
+   "pnl": 0.0
   },
   {
    "strat": "菲比斯722",
@@ -192,7 +196,9 @@
    "exit_day": "2027-03-16",
    "signal_date": "2026-12-09",
    "entry_date": "2026-12-10",
-   "entry_price": null
+   "entry_price": 105.0,
+   "last_close": 105.0,
+   "pnl": 0.0
   },
   {
    "strat": "菲比斯722",
@@ -203,7 +209,9 @@
    "exit_day": "2027-03-16",
    "signal_date": "2026-12-09",
    "entry_date": "2026-12-10",
-   "entry_price": null
+   "entry_price": 62.8,
+   "last_close": 63.7,
+   "pnl": 1.43
   },
   {
    "strat": "菲比斯722",
@@ -214,7 +222,9 @@
    "exit_day": "2027-03-16",
    "signal_date": "2026-12-09",
    "entry_date": "2026-12-10",
-   "entry_price": null
+   "entry_price": 66.4,
+   "last_close": 66.4,
+   "pnl": 0.0
   },
   {
    "strat": "菲比斯722",
@@ -225,6 +235,72 @@
    "exit_day": "2027-03-16",
    "signal_date": "2026-12-09",
    "entry_date": "2026-12-10",
+   "entry_price": 51.3,
+   "last_close": 51.9,
+   "pnl": 1.17
+  },
+  {
+   "strat": "寬通道下軌",
+   "code": "6986",
+   "name": "和迅",
+   "side": "long",
+   "stop_low": null,
+   "signal_date": "2026-12-10",
+   "entry_date": "2026-12-11",
+   "entry_price": null
+  },
+  {
+   "strat": "寬通道下軌",
+   "code": "2376",
+   "name": "技嘉",
+   "side": "long",
+   "stop_low": null,
+   "signal_date": "2026-12-10",
+   "entry_date": "2026-12-11",
+   "entry_price": null
+  },
+  {
+   "strat": "菲比斯105",
+   "code": "4558",
+   "name": "寶緯",
+   "side": "long",
+   "days": 60,
+   "exit_day": "2027-03-17",
+   "signal_date": "2026-12-10",
+   "entry_date": "2026-12-11",
+   "entry_price": null
+  },
+  {
+   "strat": "菲比斯722",
+   "code": "1232",
+   "name": "大統益",
+   "side": "long",
+   "days": 60,
+   "exit_day": "2027-03-17",
+   "signal_date": "2026-12-10",
+   "entry_date": "2026-12-11",
+   "entry_price": null
+  },
+  {
+   "strat": "菲比斯807",
+   "code": "4558",
+   "name": "寶緯",
+   "side": "long",
+   "days": 60,
+   "exit_day": "2027-03-17",
+   "signal_date": "2026-12-10",
+   "entry_date": "2026-12-11",
+   "entry_price": null
+  },
+  {
+   "strat": "菲比斯807",
+   "code": "6210",
+   "name": "慶生",
+   "side": "long",
+   "days": 60,
+   "exit_day": "2027-03-17",
+   "signal_date": "2026-12-10",
+   "entry_date": "2026-12-11",
    "entry_price": null
   }
  ],
@@ -261,6 +337,22 @@
    "close": 86.4,
    "exit_date": "2026-12-09",
    "pnl": -2.04
+  },
+  {
+   "strat": "寬通道下軌",
+   "code": "2376",
+   "name": "技嘉",
+   "side": "long",
+   "stop_low": 236.0,
+   "signal_date": "2026-12-07",
+   "entry_date": "2026-12-08",
+   "entry_price": 240.0,
+   "last_close": 247.5,
+   "pnl": -2.5,
+   "reason": "收盤 234 跌破進場前低 236.0",
+   "when": "明天開盤賣出",
+   "close": 234.0,
+   "exit_date": "2026-12-10"
   }
  ]
 }
