@@ -9,8 +9,8 @@
    "signal_date": "2026-12-07",
    "entry_date": "2026-12-08",
    "entry_price": 48.85,
-   "last_close": 54.7,
-   "pnl": 11.98
+   "last_close": 54.4,
+   "pnl": 11.36
   },
   {
    "strat": "菲比斯722",
@@ -22,8 +22,8 @@
    "signal_date": "2026-12-08",
    "entry_date": "2026-12-09",
    "entry_price": 397.0,
-   "last_close": 396.5,
-   "pnl": -0.13
+   "last_close": 390.5,
+   "pnl": -1.64
   },
   {
    "strat": "菲比斯722",
@@ -35,8 +35,8 @@
    "signal_date": "2026-12-08",
    "entry_date": "2026-12-09",
    "entry_price": 22.15,
-   "last_close": 21.4,
-   "pnl": -3.39
+   "last_close": 21.6,
+   "pnl": -2.48
   },
   {
    "strat": "寬通道下軌",
@@ -47,8 +47,8 @@
    "signal_date": "2026-12-09",
    "entry_date": "2026-12-10",
    "entry_price": 13.45,
-   "last_close": 13.8,
-   "pnl": 2.6
+   "last_close": 14.0,
+   "pnl": 4.09
   },
   {
    "strat": "菲比斯722",
@@ -60,8 +60,8 @@
    "signal_date": "2026-12-09",
    "entry_date": "2026-12-10",
    "entry_price": 166.0,
-   "last_close": 171.0,
-   "pnl": 3.01
+   "last_close": 172.5,
+   "pnl": 3.92
   },
   {
    "strat": "菲比斯722",
@@ -73,8 +73,8 @@
    "signal_date": "2026-12-09",
    "entry_date": "2026-12-10",
    "entry_price": 7.8,
-   "last_close": 7.48,
-   "pnl": -4.1
+   "last_close": 7.6,
+   "pnl": -2.56
   },
   {
    "strat": "菲比斯722",
@@ -86,8 +86,8 @@
    "signal_date": "2026-12-09",
    "entry_date": "2026-12-10",
    "entry_price": 126.5,
-   "last_close": 127.0,
-   "pnl": 0.4
+   "last_close": 128.5,
+   "pnl": 1.58
   },
   {
    "strat": "菲比斯722",
@@ -99,8 +99,8 @@
    "signal_date": "2026-12-09",
    "entry_date": "2026-12-10",
    "entry_price": 105.0,
-   "last_close": 103.0,
-   "pnl": -1.9
+   "last_close": 103.5,
+   "pnl": -1.43
   },
   {
    "strat": "菲比斯722",
@@ -112,8 +112,8 @@
    "signal_date": "2026-12-09",
    "entry_date": "2026-12-10",
    "entry_price": 62.8,
-   "last_close": 61.6,
-   "pnl": -1.91
+   "last_close": 64.4,
+   "pnl": 2.55
   },
   {
    "strat": "菲比斯722",
@@ -138,8 +138,8 @@
    "signal_date": "2026-12-09",
    "entry_date": "2026-12-10",
    "entry_price": 51.3,
-   "last_close": 49.85,
-   "pnl": -2.83
+   "last_close": 50.3,
+   "pnl": -1.95
   },
   {
    "strat": "菲比斯105",
@@ -151,8 +151,8 @@
    "signal_date": "2026-12-10",
    "entry_date": "2026-12-11",
    "entry_price": 16.7,
-   "last_close": 15.6,
-   "pnl": -6.59
+   "last_close": 15.8,
+   "pnl": -5.39
   },
   {
    "strat": "菲比斯722",
@@ -164,8 +164,8 @@
    "signal_date": "2026-12-10",
    "entry_date": "2026-12-11",
    "entry_price": 172.5,
-   "last_close": 178.5,
-   "pnl": 3.48
+   "last_close": 176.5,
+   "pnl": 2.32
   },
   {
    "strat": "菲比斯807",
@@ -177,8 +177,8 @@
    "signal_date": "2026-12-10",
    "entry_date": "2026-12-11",
    "entry_price": 16.7,
-   "last_close": 15.6,
-   "pnl": -6.59
+   "last_close": 15.8,
+   "pnl": -5.39
   },
   {
    "strat": "菲比斯807",
@@ -190,8 +190,8 @@
    "signal_date": "2026-12-10",
    "entry_date": "2026-12-11",
    "entry_price": 19.2,
-   "last_close": 18.85,
-   "pnl": -1.82
+   "last_close": 19.1,
+   "pnl": -0.52
   },
   {
    "strat": "寬通道下軌",
@@ -202,8 +202,8 @@
    "signal_date": "2026-12-11",
    "entry_date": "2026-12-14",
    "entry_price": 619.0,
-   "last_close": 664.0,
-   "pnl": 7.27
+   "last_close": 659.0,
+   "pnl": 6.46
   },
   {
    "strat": "寬通道下軌",
@@ -214,8 +214,8 @@
    "signal_date": "2026-12-11",
    "entry_date": "2026-12-14",
    "entry_price": 38.5,
-   "last_close": 41.0,
-   "pnl": 6.49
+   "last_close": 41.9,
+   "pnl": 8.83
   },
   {
    "strat": "寬通道下軌",
@@ -226,8 +226,8 @@
    "signal_date": "2026-12-11",
    "entry_date": "2026-12-14",
    "entry_price": 15.1,
-   "last_close": 14.9,
-   "pnl": -1.32
+   "last_close": 14.85,
+   "pnl": -1.66
   },
   {
    "strat": "菲比斯105",
@@ -239,8 +239,8 @@
    "signal_date": "2026-12-11",
    "entry_date": "2026-12-14",
    "entry_price": 40.0,
-   "last_close": 42.95,
-   "pnl": 7.37
+   "last_close": 42.45,
+   "pnl": 6.13
   },
   {
    "strat": "菲比斯105",
@@ -252,8 +252,8 @@
    "signal_date": "2026-12-11",
    "entry_date": "2026-12-14",
    "entry_price": 27.65,
-   "last_close": 27.15,
-   "pnl": -1.81
+   "last_close": 27.5,
+   "pnl": -0.54
   },
   {
    "strat": "菲比斯105",
@@ -265,8 +265,8 @@
    "signal_date": "2026-12-11",
    "entry_date": "2026-12-14",
    "entry_price": 95.0,
-   "last_close": 102.5,
-   "pnl": 7.89
+   "last_close": 112.5,
+   "pnl": 18.42
   },
   {
    "strat": "菲比斯105",
@@ -278,8 +278,8 @@
    "signal_date": "2026-12-11",
    "entry_date": "2026-12-14",
    "entry_price": 79.5,
-   "last_close": 87.3,
-   "pnl": 9.81
+   "last_close": 92.6,
+   "pnl": 16.48
   },
   {
    "strat": "菲比斯105",
@@ -291,8 +291,8 @@
    "signal_date": "2026-12-11",
    "entry_date": "2026-12-14",
    "entry_price": 34.0,
-   "last_close": 34.65,
-   "pnl": 1.91
+   "last_close": 34.6,
+   "pnl": 1.76
   },
   {
    "strat": "菲比斯105",
@@ -304,8 +304,8 @@
    "signal_date": "2026-12-11",
    "entry_date": "2026-12-14",
    "entry_price": 11.5,
-   "last_close": 11.2,
-   "pnl": -2.61
+   "last_close": 11.0,
+   "pnl": -4.35
   },
   {
    "strat": "菲比斯105",
@@ -317,8 +317,8 @@
    "signal_date": "2026-12-11",
    "entry_date": "2026-12-14",
    "entry_price": 42.45,
-   "last_close": 49.3,
-   "pnl": 16.14
+   "last_close": 50.8,
+   "pnl": 19.67
   },
   {
    "strat": "菲比斯105",
@@ -330,8 +330,8 @@
    "signal_date": "2026-12-11",
    "entry_date": "2026-12-14",
    "entry_price": 88.6,
-   "last_close": 97.1,
-   "pnl": 9.59
+   "last_close": 96.6,
+   "pnl": 9.03
   },
   {
    "strat": "菲比斯105",
@@ -343,8 +343,8 @@
    "signal_date": "2026-12-11",
    "entry_date": "2026-12-14",
    "entry_price": 17.2,
-   "last_close": 17.3,
-   "pnl": 0.58
+   "last_close": 17.2,
+   "pnl": 0.0
   },
   {
    "strat": "菲比斯105",
@@ -356,8 +356,8 @@
    "signal_date": "2026-12-11",
    "entry_date": "2026-12-14",
    "entry_price": 57.8,
-   "last_close": 59.5,
-   "pnl": 2.94
+   "last_close": 58.3,
+   "pnl": 0.87
   },
   {
    "strat": "菲比斯105",
@@ -369,8 +369,8 @@
    "signal_date": "2026-12-11",
    "entry_date": "2026-12-14",
    "entry_price": 91.7,
-   "last_close": 96.8,
-   "pnl": 5.56
+   "last_close": 106.0,
+   "pnl": 15.59
   },
   {
    "strat": "菲比斯105",
@@ -382,8 +382,8 @@
    "signal_date": "2026-12-11",
    "entry_date": "2026-12-14",
    "entry_price": 19.95,
-   "last_close": 20.3,
-   "pnl": 1.75
+   "last_close": 20.35,
+   "pnl": 2.01
   },
   {
    "strat": "菲比斯105",
@@ -395,8 +395,8 @@
    "signal_date": "2026-12-11",
    "entry_date": "2026-12-14",
    "entry_price": 23.4,
-   "last_close": 23.25,
-   "pnl": -0.64
+   "last_close": 23.0,
+   "pnl": -1.71
   },
   {
    "strat": "菲比斯105",
@@ -408,8 +408,8 @@
    "signal_date": "2026-12-11",
    "entry_date": "2026-12-14",
    "entry_price": 78.1,
-   "last_close": 75.2,
-   "pnl": -3.71
+   "last_close": 78.3,
+   "pnl": 0.26
   },
   {
    "strat": "菲比斯105",
@@ -421,8 +421,8 @@
    "signal_date": "2026-12-11",
    "entry_date": "2026-12-14",
    "entry_price": 32.95,
-   "last_close": 36.0,
-   "pnl": 9.26
+   "last_close": 35.05,
+   "pnl": 6.37
   },
   {
    "strat": "菲比斯105",
@@ -434,8 +434,8 @@
    "signal_date": "2026-12-11",
    "entry_date": "2026-12-14",
    "entry_price": 17.25,
-   "last_close": 17.1,
-   "pnl": -0.87
+   "last_close": 16.45,
+   "pnl": -4.64
   },
   {
    "strat": "菲比斯105",
@@ -447,8 +447,8 @@
    "signal_date": "2026-12-11",
    "entry_date": "2026-12-14",
    "entry_price": 47.9,
-   "last_close": 47.1,
-   "pnl": -1.67
+   "last_close": 47.3,
+   "pnl": -1.25
   },
   {
    "strat": "菲比斯105",
@@ -460,8 +460,8 @@
    "signal_date": "2026-12-11",
    "entry_date": "2026-12-14",
    "entry_price": 18.65,
-   "last_close": 19.3,
-   "pnl": 3.49
+   "last_close": 19.45,
+   "pnl": 4.29
   },
   {
    "strat": "菲比斯105",
@@ -473,8 +473,8 @@
    "signal_date": "2026-12-11",
    "entry_date": "2026-12-14",
    "entry_price": 40.05,
-   "last_close": 39.0,
-   "pnl": -2.62
+   "last_close": 39.3,
+   "pnl": -1.87
   },
   {
    "strat": "菲比斯105",
@@ -486,8 +486,8 @@
    "signal_date": "2026-12-11",
    "entry_date": "2026-12-14",
    "entry_price": 99.5,
-   "last_close": 107.5,
-   "pnl": 8.04
+   "last_close": 113.0,
+   "pnl": 13.57
   },
   {
    "strat": "菲比斯105",
@@ -499,8 +499,8 @@
    "signal_date": "2026-12-11",
    "entry_date": "2026-12-14",
    "entry_price": 15.2,
-   "last_close": 16.8,
-   "pnl": 10.53
+   "last_close": 17.9,
+   "pnl": 17.76
   },
   {
    "strat": "菲比斯105",
@@ -512,8 +512,8 @@
    "signal_date": "2026-12-11",
    "entry_date": "2026-12-14",
    "entry_price": 49.05,
-   "last_close": 47.95,
-   "pnl": -2.24
+   "last_close": 47.75,
+   "pnl": -2.65
   },
   {
    "strat": "菲比斯105",
@@ -538,8 +538,8 @@
    "signal_date": "2026-12-11",
    "entry_date": "2026-12-14",
    "entry_price": 17.2,
-   "last_close": 17.3,
-   "pnl": 0.58
+   "last_close": 17.2,
+   "pnl": 0.0
   },
   {
    "strat": "菲比斯722",
@@ -551,8 +551,8 @@
    "signal_date": "2026-12-11",
    "entry_date": "2026-12-14",
    "entry_price": 79.1,
-   "last_close": 76.4,
-   "pnl": -3.41
+   "last_close": 77.2,
+   "pnl": -2.4
   },
   {
    "strat": "菲比斯722",
@@ -564,8 +564,8 @@
    "signal_date": "2026-12-11",
    "entry_date": "2026-12-14",
    "entry_price": 39.1,
-   "last_close": 37.6,
-   "pnl": -3.84
+   "last_close": 38.45,
+   "pnl": -1.66
   },
   {
    "strat": "菲比斯722",
@@ -577,8 +577,8 @@
    "signal_date": "2026-12-11",
    "entry_date": "2026-12-14",
    "entry_price": 105.0,
-   "last_close": 110.5,
-   "pnl": 5.24
+   "last_close": 105.0,
+   "pnl": 0.0
   },
   {
    "strat": "菲比斯722",
@@ -590,8 +590,8 @@
    "signal_date": "2026-12-11",
    "entry_date": "2026-12-14",
    "entry_price": 362.5,
-   "last_close": 344.5,
-   "pnl": -4.97
+   "last_close": 350.0,
+   "pnl": -3.45
   },
   {
    "strat": "菲比斯722",
@@ -603,8 +603,8 @@
    "signal_date": "2026-12-11",
    "entry_date": "2026-12-14",
    "entry_price": 124.5,
-   "last_close": 125.5,
-   "pnl": 0.8
+   "last_close": 131.5,
+   "pnl": 5.62
   },
   {
    "strat": "菲比斯807",
@@ -616,8 +616,8 @@
    "signal_date": "2026-12-11",
    "entry_date": "2026-12-14",
    "entry_price": 9.86,
-   "last_close": 9.67,
-   "pnl": -1.93
+   "last_close": 9.11,
+   "pnl": -7.61
   },
   {
    "strat": "菲比斯807",
@@ -629,8 +629,8 @@
    "signal_date": "2026-12-11",
    "entry_date": "2026-12-14",
    "entry_price": 17.25,
-   "last_close": 16.55,
-   "pnl": -4.06
+   "last_close": 17.5,
+   "pnl": 1.45
   },
   {
    "strat": "菲比斯807",
@@ -655,8 +655,8 @@
    "signal_date": "2026-12-11",
    "entry_date": "2026-12-14",
    "entry_price": 17.4,
-   "last_close": 17.1,
-   "pnl": -1.72
+   "last_close": 17.0,
+   "pnl": -2.3
   },
   {
    "strat": "菲比斯807",
@@ -668,8 +668,8 @@
    "signal_date": "2026-12-11",
    "entry_date": "2026-12-14",
    "entry_price": 10.15,
-   "last_close": 9.58,
-   "pnl": -5.62
+   "last_close": 9.64,
+   "pnl": -5.02
   },
   {
    "strat": "菲比斯807",
@@ -681,8 +681,8 @@
    "signal_date": "2026-12-11",
    "entry_date": "2026-12-14",
    "entry_price": 10.5,
-   "last_close": 10.05,
-   "pnl": -4.29
+   "last_close": 10.25,
+   "pnl": -2.38
   },
   {
    "strat": "菲比斯807",
@@ -694,8 +694,8 @@
    "signal_date": "2026-12-11",
    "entry_date": "2026-12-14",
    "entry_price": 19.95,
-   "last_close": 20.3,
-   "pnl": 1.75
+   "last_close": 20.35,
+   "pnl": 2.01
   },
   {
    "strat": "菲比斯807",
@@ -707,8 +707,8 @@
    "signal_date": "2026-12-11",
    "entry_date": "2026-12-14",
    "entry_price": 17.25,
-   "last_close": 17.1,
-   "pnl": -0.87
+   "last_close": 16.45,
+   "pnl": -4.64
   },
   {
    "strat": "菲比斯807",
@@ -720,8 +720,8 @@
    "signal_date": "2026-12-11",
    "entry_date": "2026-12-14",
    "entry_price": 18.65,
-   "last_close": 19.3,
-   "pnl": 3.49
+   "last_close": 19.45,
+   "pnl": 4.29
   },
   {
    "strat": "菲比斯807",
@@ -733,8 +733,8 @@
    "signal_date": "2026-12-11",
    "entry_date": "2026-12-14",
    "entry_price": 9.7,
-   "last_close": 9.66,
-   "pnl": -0.41
+   "last_close": 9.7,
+   "pnl": 0.0
   },
   {
    "strat": "寬通道下軌",
@@ -745,8 +745,8 @@
    "signal_date": "2026-12-15",
    "entry_date": "2026-12-16",
    "entry_price": 25.6,
-   "last_close": 27.25,
-   "pnl": 6.45
+   "last_close": 26.2,
+   "pnl": 2.34
   },
   {
    "strat": "寬通道下軌",
@@ -757,8 +757,8 @@
    "signal_date": "2026-12-15",
    "entry_date": "2026-12-16",
    "entry_price": 50.8,
-   "last_close": 55.2,
-   "pnl": 8.66
+   "last_close": 54.9,
+   "pnl": 8.07
   },
   {
    "strat": "寬通道下軌",
@@ -769,8 +769,8 @@
    "signal_date": "2026-12-15",
    "entry_date": "2026-12-16",
    "entry_price": 34.05,
-   "last_close": 35.0,
-   "pnl": 2.79
+   "last_close": 38.5,
+   "pnl": 13.07
   },
   {
    "strat": "寬通道下軌",
@@ -781,8 +781,8 @@
    "signal_date": "2026-12-15",
    "entry_date": "2026-12-16",
    "entry_price": 16.2,
-   "last_close": 16.95,
-   "pnl": 4.63
+   "last_close": 17.5,
+   "pnl": 8.02
   },
   {
    "strat": "寬通道下軌",
@@ -793,8 +793,8 @@
    "signal_date": "2026-12-15",
    "entry_date": "2026-12-16",
    "entry_price": 20.25,
-   "last_close": 20.35,
-   "pnl": 0.49
+   "last_close": 20.1,
+   "pnl": -0.74
   },
   {
    "strat": "寬通道下軌",
@@ -805,8 +805,8 @@
    "signal_date": "2026-12-15",
    "entry_date": "2026-12-16",
    "entry_price": 105.0,
-   "last_close": 116.5,
-   "pnl": 10.95
+   "last_close": 116.0,
+   "pnl": 10.48
   },
   {
    "strat": "寬通道下軌",
@@ -817,8 +817,8 @@
    "signal_date": "2026-12-15",
    "entry_date": "2026-12-16",
    "entry_price": 100.0,
-   "last_close": 109.5,
-   "pnl": 9.5
+   "last_close": 105.5,
+   "pnl": 5.5
   },
   {
    "strat": "寬通道下軌",
@@ -829,8 +829,8 @@
    "signal_date": "2026-12-15",
    "entry_date": "2026-12-16",
    "entry_price": 789.0,
-   "last_close": 859.0,
-   "pnl": 8.87
+   "last_close": 836.0,
+   "pnl": 5.96
   },
   {
    "strat": "寬通道下軌",
@@ -841,20 +841,8 @@
    "signal_date": "2026-12-15",
    "entry_date": "2026-12-16",
    "entry_price": 79.1,
-   "last_close": 87.2,
-   "pnl": 10.24
-  },
-  {
-   "strat": "寬通道下軌",
-   "code": "3354",
-   "name": "律勝",
-   "side": "long",
-   "stop_low": 21.75,
-   "signal_date": "2026-12-15",
-   "entry_date": "2026-12-16",
-   "entry_price": 22.15,
-   "last_close": 24.85,
-   "pnl": 12.19
+   "last_close": 87.0,
+   "pnl": 9.99
   },
   {
    "strat": "寬通道下軌",
@@ -865,8 +853,8 @@
    "signal_date": "2026-12-15",
    "entry_date": "2026-12-16",
    "entry_price": 44.1,
-   "last_close": 45.5,
-   "pnl": 3.17
+   "last_close": 45.15,
+   "pnl": 2.38
   },
   {
    "strat": "寬通道下軌",
@@ -877,8 +865,8 @@
    "signal_date": "2026-12-15",
    "entry_date": "2026-12-16",
    "entry_price": 12.95,
-   "last_close": 13.0,
-   "pnl": 0.39
+   "last_close": 13.45,
+   "pnl": 3.86
   },
   {
    "strat": "寬通道下軌",
@@ -889,8 +877,8 @@
    "signal_date": "2026-12-15",
    "entry_date": "2026-12-16",
    "entry_price": 160.0,
-   "last_close": 187.0,
-   "pnl": 16.87
+   "last_close": 180.0,
+   "pnl": 12.5
   },
   {
    "strat": "寬通道下軌",
@@ -901,8 +889,8 @@
    "signal_date": "2026-12-15",
    "entry_date": "2026-12-16",
    "entry_price": 45.5,
-   "last_close": 49.1,
-   "pnl": 7.91
+   "last_close": 48.3,
+   "pnl": 6.15
   },
   {
    "strat": "寬通道下軌",
@@ -913,8 +901,8 @@
    "signal_date": "2026-12-15",
    "entry_date": "2026-12-16",
    "entry_price": 138.5,
-   "last_close": 151.5,
-   "pnl": 9.39
+   "last_close": 151.0,
+   "pnl": 9.03
   },
   {
    "strat": "寬通道下軌",
@@ -925,8 +913,8 @@
    "signal_date": "2026-12-15",
    "entry_date": "2026-12-16",
    "entry_price": 32.9,
-   "last_close": 35.5,
-   "pnl": 7.9
+   "last_close": 35.05,
+   "pnl": 6.53
   },
   {
    "strat": "寬通道下軌",
@@ -937,8 +925,8 @@
    "signal_date": "2026-12-15",
    "entry_date": "2026-12-16",
    "entry_price": 238.5,
-   "last_close": 279.0,
-   "pnl": 16.98
+   "last_close": 272.5,
+   "pnl": 14.26
   },
   {
    "strat": "寬通道下軌",
@@ -949,8 +937,8 @@
    "signal_date": "2026-12-15",
    "entry_date": "2026-12-16",
    "entry_price": 247.0,
-   "last_close": 281.5,
-   "pnl": 13.97
+   "last_close": 271.0,
+   "pnl": 9.72
   },
   {
    "strat": "寬通道下軌",
@@ -961,8 +949,8 @@
    "signal_date": "2026-12-15",
    "entry_date": "2026-12-16",
    "entry_price": 209.0,
-   "last_close": 242.0,
-   "pnl": 15.79
+   "last_close": 229.0,
+   "pnl": 9.57
   },
   {
    "strat": "寬通道下軌",
@@ -973,8 +961,8 @@
    "signal_date": "2026-12-15",
    "entry_date": "2026-12-16",
    "entry_price": 25.0,
-   "last_close": 25.8,
-   "pnl": 3.2
+   "last_close": 25.4,
+   "pnl": 1.6
   },
   {
    "strat": "寬通道下軌",
@@ -985,8 +973,8 @@
    "signal_date": "2026-12-15",
    "entry_date": "2026-12-16",
    "entry_price": 69.5,
-   "last_close": 78.4,
-   "pnl": 12.81
+   "last_close": 77.4,
+   "pnl": 11.37
   },
   {
    "strat": "寬通道下軌",
@@ -997,8 +985,8 @@
    "signal_date": "2026-12-15",
    "entry_date": "2026-12-16",
    "entry_price": 536.0,
-   "last_close": 627.0,
-   "pnl": 16.98
+   "last_close": 576.0,
+   "pnl": 7.46
   },
   {
    "strat": "寬通道下軌",
@@ -1009,8 +997,8 @@
    "signal_date": "2026-12-15",
    "entry_date": "2026-12-16",
    "entry_price": 66.1,
-   "last_close": 75.8,
-   "pnl": 14.67
+   "last_close": 74.3,
+   "pnl": 12.41
   },
   {
    "strat": "寬通道下軌",
@@ -1021,8 +1009,8 @@
    "signal_date": "2026-12-15",
    "entry_date": "2026-12-16",
    "entry_price": 78.8,
-   "last_close": 86.2,
-   "pnl": 9.39
+   "last_close": 83.3,
+   "pnl": 5.71
   },
   {
    "strat": "寬通道下軌",
@@ -1045,8 +1033,8 @@
    "signal_date": "2026-12-15",
    "entry_date": "2026-12-16",
    "entry_price": 142.5,
-   "last_close": 155.5,
-   "pnl": 9.12
+   "last_close": 152.0,
+   "pnl": 6.67
   },
   {
    "strat": "寬通道下軌",
@@ -1057,20 +1045,8 @@
    "signal_date": "2026-12-15",
    "entry_date": "2026-12-16",
    "entry_price": 29.45,
-   "last_close": 33.55,
-   "pnl": 13.92
-  },
-  {
-   "strat": "寬通道下軌",
-   "code": "7822",
-   "name": "倍利科",
-   "side": "long",
-   "stop_low": 400.5,
-   "signal_date": "2026-12-15",
-   "entry_date": "2026-12-16",
-   "entry_price": 405.0,
-   "last_close": 461.5,
-   "pnl": 13.95
+   "last_close": 33.2,
+   "pnl": 12.73
   },
   {
    "strat": "寬通道下軌",
@@ -1081,8 +1057,8 @@
    "signal_date": "2026-12-15",
    "entry_date": "2026-12-16",
    "entry_price": 198.0,
-   "last_close": 224.0,
-   "pnl": 13.13
+   "last_close": 219.0,
+   "pnl": 10.61
   },
   {
    "strat": "寬通道下軌",
@@ -1093,8 +1069,8 @@
    "signal_date": "2026-12-15",
    "entry_date": "2026-12-16",
    "entry_price": 28.6,
-   "last_close": 32.6,
-   "pnl": 13.99
+   "last_close": 32.85,
+   "pnl": 14.86
   },
   {
    "strat": "寬通道下軌",
@@ -1105,8 +1081,8 @@
    "signal_date": "2026-12-15",
    "entry_date": "2026-12-16",
    "entry_price": 70.2,
-   "last_close": 78.2,
-   "pnl": 11.4
+   "last_close": 76.3,
+   "pnl": 8.69
   },
   {
    "strat": "寬通道下軌",
@@ -1117,8 +1093,8 @@
    "signal_date": "2026-12-15",
    "entry_date": "2026-12-16",
    "entry_price": 124.0,
-   "last_close": 140.0,
-   "pnl": 12.9
+   "last_close": 133.5,
+   "pnl": 7.66
   },
   {
    "strat": "寬通道下軌",
@@ -1129,20 +1105,8 @@
    "signal_date": "2026-12-15",
    "entry_date": "2026-12-16",
    "entry_price": 26.5,
-   "last_close": 28.4,
-   "pnl": 7.17
-  },
-  {
-   "strat": "寬通道下軌",
-   "code": "4989",
-   "name": "榮科",
-   "side": "long",
-   "stop_low": 36.6,
-   "signal_date": "2026-12-15",
-   "entry_date": "2026-12-16",
-   "entry_price": 37.15,
-   "last_close": 40.65,
-   "pnl": 9.42
+   "last_close": 28.15,
+   "pnl": 6.23
   },
   {
    "strat": "寬通道下軌",
@@ -1153,8 +1117,8 @@
    "signal_date": "2026-12-15",
    "entry_date": "2026-12-16",
    "entry_price": 191.5,
-   "last_close": 212.5,
-   "pnl": 10.97
+   "last_close": 213.5,
+   "pnl": 11.49
   },
   {
    "strat": "寬通道下軌",
@@ -1165,8 +1129,8 @@
    "signal_date": "2026-12-15",
    "entry_date": "2026-12-16",
    "entry_price": 173.5,
-   "last_close": 193.5,
-   "pnl": 11.53
+   "last_close": 192.5,
+   "pnl": 10.95
   },
   {
    "strat": "寬通道下軌",
@@ -1177,32 +1141,8 @@
    "signal_date": "2026-12-15",
    "entry_date": "2026-12-16",
    "entry_price": 202.0,
-   "last_close": 239.0,
-   "pnl": 18.32
-  },
-  {
-   "strat": "寬通道下軌",
-   "code": "3081",
-   "name": "聯亞",
-   "side": "long",
-   "stop_low": 1280.0,
-   "signal_date": "2026-12-15",
-   "entry_date": "2026-12-16",
-   "entry_price": 1330.0,
-   "last_close": 1560.0,
-   "pnl": 17.29
-  },
-  {
-   "strat": "寬通道下軌",
-   "code": "3450",
-   "name": "聯鈞",
-   "side": "long",
-   "stop_low": 230.0,
-   "signal_date": "2026-12-15",
-   "entry_date": "2026-12-16",
-   "entry_price": 234.5,
-   "last_close": 267.0,
-   "pnl": 13.86
+   "last_close": 238.0,
+   "pnl": 17.82
   },
   {
    "strat": "寬通道下軌",
@@ -1213,20 +1153,8 @@
    "signal_date": "2026-12-15",
    "entry_date": "2026-12-16",
    "entry_price": 208.5,
-   "last_close": 239.0,
-   "pnl": 14.63
-  },
-  {
-   "strat": "寬通道下軌",
-   "code": "4764",
-   "name": "雙鍵",
-   "side": "long",
-   "stop_low": 72.9,
-   "signal_date": "2026-12-15",
-   "entry_date": "2026-12-16",
-   "entry_price": 79.1,
-   "last_close": 79.9,
-   "pnl": 1.01
+   "last_close": 236.0,
+   "pnl": 13.19
   },
   {
    "strat": "寬通道下軌",
@@ -1237,8 +1165,8 @@
    "signal_date": "2026-12-15",
    "entry_date": "2026-12-16",
    "entry_price": 70.2,
-   "last_close": 74.3,
-   "pnl": 5.84
+   "last_close": 72.3,
+   "pnl": 2.99
   },
   {
    "strat": "寬通道下軌",
@@ -1249,8 +1177,8 @@
    "signal_date": "2026-12-15",
    "entry_date": "2026-12-16",
    "entry_price": 66.7,
-   "last_close": 70.5,
-   "pnl": 5.7
+   "last_close": 73.1,
+   "pnl": 9.6
   },
   {
    "strat": "寬通道下軌",
@@ -1261,8 +1189,8 @@
    "signal_date": "2026-12-15",
    "entry_date": "2026-12-16",
    "entry_price": 38.0,
-   "last_close": 42.45,
-   "pnl": 11.71
+   "last_close": 42.4,
+   "pnl": 11.58
   },
   {
    "strat": "寬通道下軌",
@@ -1273,8 +1201,8 @@
    "signal_date": "2026-12-15",
    "entry_date": "2026-12-16",
    "entry_price": 78.5,
-   "last_close": 86.1,
-   "pnl": 9.68
+   "last_close": 86.0,
+   "pnl": 9.55
   },
   {
    "strat": "寬通道下軌",
@@ -1285,8 +1213,8 @@
    "signal_date": "2026-12-15",
    "entry_date": "2026-12-16",
    "entry_price": 26.0,
-   "last_close": 28.45,
-   "pnl": 9.42
+   "last_close": 28.3,
+   "pnl": 8.85
   },
   {
    "strat": "寬通道下軌",
@@ -1297,8 +1225,8 @@
    "signal_date": "2026-12-15",
    "entry_date": "2026-12-16",
    "entry_price": 36.15,
-   "last_close": 40.7,
-   "pnl": 12.59
+   "last_close": 39.6,
+   "pnl": 9.54
   },
   {
    "strat": "寬通道下軌",
@@ -1309,8 +1237,8 @@
    "signal_date": "2026-12-15",
    "entry_date": "2026-12-16",
    "entry_price": 381.5,
-   "last_close": 446.5,
-   "pnl": 17.04
+   "last_close": 411.0,
+   "pnl": 7.73
   },
   {
    "strat": "寬通道下軌",
@@ -1321,8 +1249,8 @@
    "signal_date": "2026-12-15",
    "entry_date": "2026-12-16",
    "entry_price": 190.5,
-   "last_close": 211.0,
-   "pnl": 10.76
+   "last_close": 208.0,
+   "pnl": 9.19
   },
   {
    "strat": "寬通道下軌",
@@ -1333,8 +1261,8 @@
    "signal_date": "2026-12-15",
    "entry_date": "2026-12-16",
    "entry_price": 393.5,
-   "last_close": 438.0,
-   "pnl": 11.31
+   "last_close": 436.5,
+   "pnl": 10.93
   },
   {
    "strat": "寬通道下軌",
@@ -1345,8 +1273,8 @@
    "signal_date": "2026-12-15",
    "entry_date": "2026-12-16",
    "entry_price": 25.0,
-   "last_close": 26.3,
-   "pnl": 5.2
+   "last_close": 26.0,
+   "pnl": 4.0
   },
   {
    "strat": "寬通道下軌",
@@ -1357,32 +1285,8 @@
    "signal_date": "2026-12-15",
    "entry_date": "2026-12-16",
    "entry_price": 119.5,
-   "last_close": 134.0,
-   "pnl": 12.13
-  },
-  {
-   "strat": "寬通道下軌",
-   "code": "3167",
-   "name": "大量",
-   "side": "long",
-   "stop_low": 476.0,
-   "signal_date": "2026-12-15",
-   "entry_date": "2026-12-16",
-   "entry_price": 492.0,
-   "last_close": 573.0,
-   "pnl": 16.46
-  },
-  {
-   "strat": "寬通道下軌",
-   "code": "6861",
-   "name": "睿生光電",
-   "side": "long",
-   "stop_low": 122.0,
-   "signal_date": "2026-12-15",
-   "entry_date": "2026-12-16",
-   "entry_price": 122.0,
-   "last_close": 143.0,
-   "pnl": 17.21
+   "last_close": 135.0,
+   "pnl": 12.97
   },
   {
    "strat": "寬通道下軌",
@@ -1393,8 +1297,8 @@
    "signal_date": "2026-12-15",
    "entry_date": "2026-12-16",
    "entry_price": 58.5,
-   "last_close": 62.7,
-   "pnl": 7.18
+   "last_close": 61.6,
+   "pnl": 5.3
   },
   {
    "strat": "寬通道下軌",
@@ -1405,8 +1309,8 @@
    "signal_date": "2026-12-15",
    "entry_date": "2026-12-16",
    "entry_price": 401.5,
-   "last_close": 466.5,
-   "pnl": 16.19
+   "last_close": 440.0,
+   "pnl": 9.59
   },
   {
    "strat": "寬通道下軌",
@@ -1417,8 +1321,8 @@
    "signal_date": "2026-12-15",
    "entry_date": "2026-12-16",
    "entry_price": 49.0,
-   "last_close": 53.4,
-   "pnl": 8.98
+   "last_close": 51.6,
+   "pnl": 5.31
   },
   {
    "strat": "菲比斯722",
@@ -1430,8 +1334,8 @@
    "signal_date": "2026-12-15",
    "entry_date": "2026-12-16",
    "entry_price": 15.45,
-   "last_close": 15.45,
-   "pnl": 0.0
+   "last_close": 15.6,
+   "pnl": 0.97
   },
   {
    "strat": "菲比斯722",
@@ -1443,8 +1347,8 @@
    "signal_date": "2026-12-15",
    "entry_date": "2026-12-16",
    "entry_price": 40.1,
-   "last_close": 40.25,
-   "pnl": 0.37
+   "last_close": 40.9,
+   "pnl": 2.0
   },
   {
    "strat": "寬通道下軌",
@@ -1455,8 +1359,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 51.7,
-   "last_close": 51.7,
-   "pnl": 0.0
+   "last_close": 49.65,
+   "pnl": -3.97
   },
   {
    "strat": "寬通道下軌",
@@ -1467,8 +1371,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 19.5,
-   "last_close": 20.0,
-   "pnl": 2.56
+   "last_close": 19.85,
+   "pnl": 1.79
   },
   {
    "strat": "寬通道下軌",
@@ -1479,8 +1383,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 24.65,
-   "last_close": 25.3,
-   "pnl": 2.64
+   "last_close": 25.0,
+   "pnl": 1.42
   },
   {
    "strat": "寬通道下軌",
@@ -1491,8 +1395,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 17.0,
-   "last_close": 16.95,
-   "pnl": -0.29
+   "last_close": 17.15,
+   "pnl": 0.88
   },
   {
    "strat": "寬通道下軌",
@@ -1503,8 +1407,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 48.0,
-   "last_close": 49.25,
-   "pnl": 2.6
+   "last_close": 50.5,
+   "pnl": 5.21
   },
   {
    "strat": "寬通道下軌",
@@ -1515,8 +1419,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 639.0,
-   "last_close": 645.0,
-   "pnl": 0.94
+   "last_close": 644.0,
+   "pnl": 0.78
   },
   {
    "strat": "寬通道下軌",
@@ -1527,8 +1431,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 44.2,
-   "last_close": 45.15,
-   "pnl": 2.15
+   "last_close": 44.6,
+   "pnl": 0.9
   },
   {
    "strat": "寬通道下軌",
@@ -1539,8 +1443,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 1470.0,
-   "last_close": 1490.0,
-   "pnl": 1.36
+   "last_close": 1410.0,
+   "pnl": -4.08
   },
   {
    "strat": "寬通道下軌",
@@ -1551,20 +1455,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 32.6,
-   "last_close": 33.25,
-   "pnl": 1.99
-  },
-  {
-   "strat": "寬通道下軌",
-   "code": "8043",
-   "name": "蜜望實",
-   "side": "long",
-   "stop_low": 59.3,
-   "signal_date": "2026-12-16",
-   "entry_date": "2026-12-17",
-   "entry_price": 69.7,
-   "last_close": 74.2,
-   "pnl": 6.46
+   "last_close": 33.15,
+   "pnl": 1.69
   },
   {
    "strat": "寬通道下軌",
@@ -1575,8 +1467,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 59.4,
-   "last_close": 62.4,
-   "pnl": 5.05
+   "last_close": 62.3,
+   "pnl": 4.88
   },
   {
    "strat": "寬通道下軌",
@@ -1587,8 +1479,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 39.0,
-   "last_close": 39.8,
-   "pnl": 2.05
+   "last_close": 39.9,
+   "pnl": 2.31
   },
   {
    "strat": "寬通道下軌",
@@ -1599,20 +1491,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 17.9,
-   "last_close": 18.6,
-   "pnl": 3.91
-  },
-  {
-   "strat": "寬通道下軌",
-   "code": "3048",
-   "name": "益登",
-   "side": "long",
-   "stop_low": 34.1,
-   "signal_date": "2026-12-16",
-   "entry_date": "2026-12-17",
-   "entry_price": 38.0,
-   "last_close": 41.0,
-   "pnl": 7.89
+   "last_close": 18.45,
+   "pnl": 3.07
   },
   {
    "strat": "寬通道下軌",
@@ -1623,8 +1503,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 171.0,
-   "last_close": 176.0,
-   "pnl": 2.92
+   "last_close": 172.5,
+   "pnl": 0.88
   },
   {
    "strat": "寬通道下軌",
@@ -1635,8 +1515,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 201.0,
-   "last_close": 210.5,
-   "pnl": 4.73
+   "last_close": 203.5,
+   "pnl": 1.24
   },
   {
    "strat": "寬通道下軌",
@@ -1647,8 +1527,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 53.7,
-   "last_close": 55.1,
-   "pnl": 2.61
+   "last_close": 55.4,
+   "pnl": 3.17
   },
   {
    "strat": "寬通道下軌",
@@ -1659,8 +1539,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 22.95,
-   "last_close": 24.6,
-   "pnl": 7.19
+   "last_close": 23.7,
+   "pnl": 3.27
   },
   {
    "strat": "寬通道下軌",
@@ -1671,8 +1551,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 338.0,
-   "last_close": 353.0,
-   "pnl": 4.44
+   "last_close": 345.0,
+   "pnl": 2.07
   },
   {
    "strat": "寬通道下軌",
@@ -1683,20 +1563,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 17.75,
-   "last_close": 17.7,
-   "pnl": -0.28
-  },
-  {
-   "strat": "寬通道下軌",
-   "code": "3338",
-   "name": "泰碩",
-   "side": "long",
-   "stop_low": 33.6,
-   "signal_date": "2026-12-16",
-   "entry_date": "2026-12-17",
-   "entry_price": 37.45,
-   "last_close": 39.1,
-   "pnl": 4.41
+   "last_close": 18.25,
+   "pnl": 2.82
   },
   {
    "strat": "寬通道下軌",
@@ -1707,20 +1575,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 168.5,
-   "last_close": 174.0,
-   "pnl": 3.26
-  },
-  {
-   "strat": "寬通道下軌",
-   "code": "6147",
-   "name": "頎邦",
-   "side": "long",
-   "stop_low": 108.5,
-   "signal_date": "2026-12-16",
-   "entry_date": "2026-12-17",
-   "entry_price": 134.0,
-   "last_close": 136.0,
-   "pnl": 1.49
+   "last_close": 172.5,
+   "pnl": 2.37
   },
   {
    "strat": "寬通道下軌",
@@ -1731,8 +1587,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 32.4,
-   "last_close": 33.25,
-   "pnl": 2.62
+   "last_close": 33.1,
+   "pnl": 2.16
   },
   {
    "strat": "寬通道下軌",
@@ -1743,8 +1599,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 262.0,
-   "last_close": 276.5,
-   "pnl": 5.53
+   "last_close": 268.5,
+   "pnl": 2.48
   },
   {
    "strat": "寬通道下軌",
@@ -1755,20 +1611,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 87.6,
-   "last_close": 90.7,
-   "pnl": 3.54
-  },
-  {
-   "strat": "寬通道下軌",
-   "code": "8431",
-   "name": "匯鑽科",
-   "side": "long",
-   "stop_low": 34.35,
-   "signal_date": "2026-12-16",
-   "entry_date": "2026-12-17",
-   "entry_price": 38.45,
-   "last_close": 41.0,
-   "pnl": 6.63
+   "last_close": 87.3,
+   "pnl": -0.34
   },
   {
    "strat": "寬通道下軌",
@@ -1779,8 +1623,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 24.95,
-   "last_close": 24.15,
-   "pnl": -3.21
+   "last_close": 23.6,
+   "pnl": -5.41
   },
   {
    "strat": "寬通道下軌",
@@ -1791,8 +1635,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 34.5,
-   "last_close": 35.9,
-   "pnl": 4.06
+   "last_close": 35.15,
+   "pnl": 1.88
   },
   {
    "strat": "寬通道下軌",
@@ -1803,8 +1647,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 88.2,
-   "last_close": 97.0,
-   "pnl": 9.98
+   "last_close": 98.0,
+   "pnl": 11.11
   },
   {
    "strat": "寬通道下軌",
@@ -1815,20 +1659,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 40.6,
-   "last_close": 41.9,
-   "pnl": 3.2
-  },
-  {
-   "strat": "寬通道下軌",
-   "code": "6739",
-   "name": "竹陞科技",
-   "side": "long",
-   "stop_low": 510.0,
-   "signal_date": "2026-12-16",
-   "entry_date": "2026-12-17",
-   "entry_price": 596.0,
-   "last_close": 653.0,
-   "pnl": 9.56
+   "last_close": 42.8,
+   "pnl": 5.42
   },
   {
    "strat": "寬通道下軌",
@@ -1839,56 +1671,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 109.0,
-   "last_close": 112.0,
-   "pnl": 2.75
-  },
-  {
-   "strat": "寬通道下軌",
-   "code": "6533",
-   "name": "晶心科",
-   "side": "long",
-   "stop_low": 187.0,
-   "signal_date": "2026-12-16",
-   "entry_date": "2026-12-17",
-   "entry_price": 229.5,
-   "last_close": 234.5,
-   "pnl": 2.18
-  },
-  {
-   "strat": "寬通道下軌",
-   "code": "7848",
-   "name": "騏億鑫",
-   "side": "long",
-   "stop_low": 180.0,
-   "signal_date": "2026-12-16",
-   "entry_date": "2026-12-17",
-   "entry_price": 200.5,
-   "last_close": 212.0,
-   "pnl": 5.74
-  },
-  {
-   "strat": "寬通道下軌",
-   "code": "6548",
-   "name": "長科*",
-   "side": "long",
-   "stop_low": 51.8,
-   "signal_date": "2026-12-16",
-   "entry_date": "2026-12-17",
-   "entry_price": 58.7,
-   "last_close": 57.6,
-   "pnl": -1.87
-  },
-  {
-   "strat": "寬通道下軌",
-   "code": "5498",
-   "name": "凱崴",
-   "side": "long",
-   "stop_low": 31.0,
-   "signal_date": "2026-12-16",
-   "entry_date": "2026-12-17",
-   "entry_price": 36.4,
-   "last_close": 37.75,
-   "pnl": 3.71
+   "last_close": 113.0,
+   "pnl": 3.67
   },
   {
    "strat": "寬通道下軌",
@@ -1899,8 +1683,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 333.0,
-   "last_close": 345.5,
-   "pnl": 3.75
+   "last_close": 339.0,
+   "pnl": 1.8
   },
   {
    "strat": "寬通道下軌",
@@ -1911,8 +1695,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 43.45,
-   "last_close": 43.9,
-   "pnl": 1.04
+   "last_close": 43.05,
+   "pnl": -0.92
   },
   {
    "strat": "寬通道下軌",
@@ -1923,8 +1707,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 62.7,
-   "last_close": 61.5,
-   "pnl": -1.91
+   "last_close": 60.9,
+   "pnl": -2.87
   },
   {
    "strat": "寬通道下軌",
@@ -1935,8 +1719,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 74.5,
-   "last_close": 77.5,
-   "pnl": 4.03
+   "last_close": 78.0,
+   "pnl": 4.7
   },
   {
    "strat": "寬通道下軌",
@@ -1947,8 +1731,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 62.4,
-   "last_close": 63.8,
-   "pnl": 2.24
+   "last_close": 63.0,
+   "pnl": 0.96
   },
   {
    "strat": "寬通道下軌",
@@ -1959,8 +1743,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 63.0,
-   "last_close": 65.0,
-   "pnl": 3.17
+   "last_close": 66.6,
+   "pnl": 5.71
   },
   {
    "strat": "寬通道下軌",
@@ -1971,8 +1755,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 165.0,
-   "last_close": 171.0,
-   "pnl": 3.64
+   "last_close": 173.5,
+   "pnl": 5.15
   },
   {
    "strat": "寬通道下軌",
@@ -1983,8 +1767,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 34.65,
-   "last_close": 35.0,
-   "pnl": 1.01
+   "last_close": 34.05,
+   "pnl": -1.73
   },
   {
    "strat": "寬通道下軌",
@@ -1995,8 +1779,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 58.8,
-   "last_close": 61.2,
-   "pnl": 4.08
+   "last_close": 59.1,
+   "pnl": 0.51
   },
   {
    "strat": "寬通道下軌",
@@ -2007,8 +1791,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 179.0,
-   "last_close": 189.0,
-   "pnl": 5.59
+   "last_close": 188.0,
+   "pnl": 5.03
   },
   {
    "strat": "寬通道下軌",
@@ -2019,8 +1803,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 86.2,
-   "last_close": 88.1,
-   "pnl": 2.2
+   "last_close": 87.9,
+   "pnl": 1.97
   },
   {
    "strat": "寬通道下軌",
@@ -2031,8 +1815,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 40.3,
-   "last_close": 41.3,
-   "pnl": 2.48
+   "last_close": 41.15,
+   "pnl": 2.11
   },
   {
    "strat": "寬通道下軌",
@@ -2055,8 +1839,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 71.5,
-   "last_close": 73.9,
-   "pnl": 3.36
+   "last_close": 75.0,
+   "pnl": 4.9
   },
   {
    "strat": "寬通道下軌",
@@ -2067,8 +1851,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 134.0,
-   "last_close": 139.5,
-   "pnl": 4.1
+   "last_close": 135.5,
+   "pnl": 1.12
   },
   {
    "strat": "寬通道下軌",
@@ -2079,8 +1863,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 126.0,
-   "last_close": 128.0,
-   "pnl": 1.59
+   "last_close": 126.5,
+   "pnl": 0.4
   },
   {
    "strat": "寬通道下軌",
@@ -2091,8 +1875,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 14.9,
-   "last_close": 15.3,
-   "pnl": 2.68
+   "last_close": 14.5,
+   "pnl": -2.68
   },
   {
    "strat": "寬通道下軌",
@@ -2103,8 +1887,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 585.0,
-   "last_close": 606.0,
-   "pnl": 3.59
+   "last_close": 596.0,
+   "pnl": 1.88
   },
   {
    "strat": "寬通道下軌",
@@ -2115,8 +1899,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 40.0,
-   "last_close": 40.8,
-   "pnl": 2.0
+   "last_close": 40.95,
+   "pnl": 2.38
   },
   {
    "strat": "寬通道下軌",
@@ -2127,8 +1911,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 59.5,
-   "last_close": 61.5,
-   "pnl": 3.36
+   "last_close": 62.4,
+   "pnl": 4.87
   },
   {
    "strat": "寬通道下軌",
@@ -2139,8 +1923,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 23.35,
-   "last_close": 24.3,
-   "pnl": 4.07
+   "last_close": 26.5,
+   "pnl": 13.49
   },
   {
    "strat": "寬通道下軌",
@@ -2151,8 +1935,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 99.2,
-   "last_close": 100.0,
-   "pnl": 0.81
+   "last_close": 96.6,
+   "pnl": -2.62
   },
   {
    "strat": "寬通道下軌",
@@ -2163,8 +1947,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 80.0,
-   "last_close": 82.6,
-   "pnl": 3.25
+   "last_close": 80.8,
+   "pnl": 1.0
   },
   {
    "strat": "寬通道下軌",
@@ -2187,8 +1971,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 725.0,
-   "last_close": 731.0,
-   "pnl": 0.83
+   "last_close": 708.0,
+   "pnl": -2.34
   },
   {
    "strat": "寬通道下軌",
@@ -2199,8 +1983,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 43.75,
-   "last_close": 43.45,
-   "pnl": -0.69
+   "last_close": 43.35,
+   "pnl": -0.91
   },
   {
    "strat": "寬通道下軌",
@@ -2211,8 +1995,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 157.0,
-   "last_close": 158.0,
-   "pnl": 0.64
+   "last_close": 157.5,
+   "pnl": 0.32
   },
   {
    "strat": "寬通道下軌",
@@ -2223,8 +2007,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 24.0,
-   "last_close": 24.2,
-   "pnl": 0.83
+   "last_close": 24.6,
+   "pnl": 2.5
   },
   {
    "strat": "寬通道下軌",
@@ -2247,8 +2031,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 200.0,
-   "last_close": 202.0,
-   "pnl": 1.0
+   "last_close": 200.5,
+   "pnl": 0.25
   },
   {
    "strat": "寬通道下軌",
@@ -2259,8 +2043,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 135.5,
-   "last_close": 140.5,
-   "pnl": 3.69
+   "last_close": 138.0,
+   "pnl": 1.85
   },
   {
    "strat": "寬通道下軌",
@@ -2271,8 +2055,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 198.0,
-   "last_close": 197.5,
-   "pnl": -0.25
+   "last_close": 186.0,
+   "pnl": -6.06
   },
   {
    "strat": "寬通道下軌",
@@ -2295,8 +2079,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 25.85,
-   "last_close": 26.45,
-   "pnl": 2.32
+   "last_close": 26.0,
+   "pnl": 0.58
   },
   {
    "strat": "寬通道下軌",
@@ -2307,8 +2091,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 29.5,
-   "last_close": 29.4,
-   "pnl": -0.34
+   "last_close": 29.45,
+   "pnl": -0.17
   },
   {
    "strat": "寬通道下軌",
@@ -2319,8 +2103,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 97.9,
-   "last_close": 98.7,
-   "pnl": 0.82
+   "last_close": 97.3,
+   "pnl": -0.61
   },
   {
    "strat": "寬通道下軌",
@@ -2331,8 +2115,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 79.3,
-   "last_close": 82.6,
-   "pnl": 4.16
+   "last_close": 80.4,
+   "pnl": 1.39
   },
   {
    "strat": "寬通道下軌",
@@ -2343,8 +2127,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 39.5,
-   "last_close": 40.2,
-   "pnl": 1.77
+   "last_close": 39.1,
+   "pnl": -1.01
   },
   {
    "strat": "寬通道下軌",
@@ -2355,8 +2139,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 64.1,
-   "last_close": 65.5,
-   "pnl": 2.18
+   "last_close": 66.4,
+   "pnl": 3.59
   },
   {
    "strat": "寬通道下軌",
@@ -2367,8 +2151,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 1265.0,
-   "last_close": 1300.0,
-   "pnl": 2.77
+   "last_close": 1265.0,
+   "pnl": 0.0
   },
   {
    "strat": "寬通道下軌",
@@ -2379,8 +2163,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 40.4,
-   "last_close": 41.65,
-   "pnl": 3.09
+   "last_close": 41.4,
+   "pnl": 2.48
   },
   {
    "strat": "寬通道下軌",
@@ -2391,8 +2175,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 21.3,
-   "last_close": 21.35,
-   "pnl": 0.23
+   "last_close": 21.3,
+   "pnl": 0.0
   },
   {
    "strat": "寬通道下軌",
@@ -2403,8 +2187,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 80.6,
-   "last_close": 82.5,
-   "pnl": 2.36
+   "last_close": 81.1,
+   "pnl": 0.62
   },
   {
    "strat": "寬通道下軌",
@@ -2415,8 +2199,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 22.25,
-   "last_close": 22.9,
-   "pnl": 2.92
+   "last_close": 23.05,
+   "pnl": 3.6
   },
   {
    "strat": "寬通道下軌",
@@ -2427,8 +2211,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 18.85,
-   "last_close": 19.6,
-   "pnl": 3.98
+   "last_close": 20.8,
+   "pnl": 10.34
   },
   {
    "strat": "寬通道下軌",
@@ -2439,8 +2223,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 3600.0,
-   "last_close": 3610.0,
-   "pnl": 0.28
+   "last_close": 3630.0,
+   "pnl": 0.83
   },
   {
    "strat": "寬通道下軌",
@@ -2451,8 +2235,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 38.3,
-   "last_close": 40.95,
-   "pnl": 6.92
+   "last_close": 45.0,
+   "pnl": 17.49
   },
   {
    "strat": "寬通道下軌",
@@ -2463,20 +2247,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 14.5,
-   "last_close": 14.55,
-   "pnl": 0.34
-  },
-  {
-   "strat": "寬通道下軌",
-   "code": "8150",
-   "name": "南茂",
-   "side": "long",
-   "stop_low": 54.5,
-   "signal_date": "2026-12-16",
-   "entry_date": "2026-12-17",
-   "entry_price": 65.2,
-   "last_close": 65.5,
-   "pnl": 0.46
+   "last_close": 15.0,
+   "pnl": 3.45
   },
   {
    "strat": "寬通道下軌",
@@ -2487,8 +2259,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 560.0,
-   "last_close": 571.0,
-   "pnl": 1.96
+   "last_close": 575.0,
+   "pnl": 2.68
   },
   {
    "strat": "寬通道下軌",
@@ -2499,20 +2271,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 52.0,
-   "last_close": 53.2,
-   "pnl": 2.31
-  },
-  {
-   "strat": "寬通道下軌",
-   "code": "3406",
-   "name": "玉晶光",
-   "side": "long",
-   "stop_low": 561.0,
-   "signal_date": "2026-12-16",
-   "entry_date": "2026-12-17",
-   "entry_price": 650.0,
-   "last_close": 686.0,
-   "pnl": 5.54
+   "last_close": 52.5,
+   "pnl": 0.96
   },
   {
    "strat": "寬通道下軌",
@@ -2523,8 +2283,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 32.85,
-   "last_close": 33.8,
-   "pnl": 2.89
+   "last_close": 33.2,
+   "pnl": 1.07
   },
   {
    "strat": "寬通道下軌",
@@ -2535,8 +2295,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 121.0,
-   "last_close": 125.5,
-   "pnl": 3.72
+   "last_close": 122.0,
+   "pnl": 0.83
   },
   {
    "strat": "寬通道下軌",
@@ -2547,8 +2307,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 1585.0,
-   "last_close": 1560.0,
-   "pnl": -1.58
+   "last_close": 1505.0,
+   "pnl": -5.05
   },
   {
    "strat": "寬通道下軌",
@@ -2559,8 +2319,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 3200.0,
-   "last_close": 3340.0,
-   "pnl": 4.37
+   "last_close": 3105.0,
+   "pnl": -2.97
   },
   {
    "strat": "寬通道下軌",
@@ -2571,8 +2331,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 378.0,
-   "last_close": 385.5,
-   "pnl": 1.98
+   "last_close": 380.0,
+   "pnl": 0.53
   },
   {
    "strat": "寬通道下軌",
@@ -2583,8 +2343,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 50.5,
-   "last_close": 51.9,
-   "pnl": 2.77
+   "last_close": 50.2,
+   "pnl": -0.59
   },
   {
    "strat": "寬通道下軌",
@@ -2595,8 +2355,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 73.2,
-   "last_close": 75.7,
-   "pnl": 3.42
+   "last_close": 74.8,
+   "pnl": 2.19
   },
   {
    "strat": "寬通道下軌",
@@ -2607,8 +2367,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 63.3,
-   "last_close": 62.2,
-   "pnl": -1.74
+   "last_close": 60.5,
+   "pnl": -4.42
   },
   {
    "strat": "寬通道下軌",
@@ -2619,8 +2379,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 214.0,
-   "last_close": 220.5,
-   "pnl": 3.04
+   "last_close": 215.0,
+   "pnl": 0.47
   },
   {
    "strat": "寬通道下軌",
@@ -2631,8 +2391,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 728.0,
-   "last_close": 763.0,
-   "pnl": 4.81
+   "last_close": 720.0,
+   "pnl": -1.1
   },
   {
    "strat": "寬通道下軌",
@@ -2643,8 +2403,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 752.0,
-   "last_close": 770.0,
-   "pnl": 2.39
+   "last_close": 753.0,
+   "pnl": 0.13
   },
   {
    "strat": "寬通道下軌",
@@ -2655,8 +2415,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 133.0,
-   "last_close": 140.0,
-   "pnl": 5.26
+   "last_close": 137.0,
+   "pnl": 3.01
   },
   {
    "strat": "寬通道下軌",
@@ -2667,8 +2427,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 2430.0,
-   "last_close": 2580.0,
-   "pnl": 6.17
+   "last_close": 2505.0,
+   "pnl": 3.09
   },
   {
    "strat": "寬通道下軌",
@@ -2679,8 +2439,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 163.5,
-   "last_close": 168.5,
-   "pnl": 3.06
+   "last_close": 163.0,
+   "pnl": -0.31
   },
   {
    "strat": "寬通道下軌",
@@ -2691,8 +2451,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 41.2,
-   "last_close": 40.8,
-   "pnl": -0.97
+   "last_close": 40.35,
+   "pnl": -2.06
   },
   {
    "strat": "寬通道下軌",
@@ -2703,8 +2463,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 88.0,
-   "last_close": 87.4,
-   "pnl": -0.68
+   "last_close": 84.2,
+   "pnl": -4.32
   },
   {
    "strat": "寬通道下軌",
@@ -2715,8 +2475,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 330.5,
-   "last_close": 326.5,
-   "pnl": -1.21
+   "last_close": 333.0,
+   "pnl": 0.76
   },
   {
    "strat": "寬通道下軌",
@@ -2727,8 +2487,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 111.0,
-   "last_close": 115.0,
-   "pnl": 3.6
+   "last_close": 113.0,
+   "pnl": 1.8
   },
   {
    "strat": "寬通道下軌",
@@ -2751,8 +2511,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 23.95,
-   "last_close": 26.3,
-   "pnl": 9.81
+   "last_close": 24.5,
+   "pnl": 2.3
   },
   {
    "strat": "寬通道下軌",
@@ -2763,8 +2523,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 202.0,
-   "last_close": 213.5,
-   "pnl": 5.69
+   "last_close": 211.0,
+   "pnl": 4.46
   },
   {
    "strat": "寬通道下軌",
@@ -2775,20 +2535,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 214.5,
-   "last_close": 213.5,
-   "pnl": -0.47
-  },
-  {
-   "strat": "寬通道下軌",
-   "code": "7610",
-   "name": "聯友金屬-創",
-   "side": "long",
-   "stop_low": 636.0,
-   "signal_date": "2026-12-16",
-   "entry_date": "2026-12-17",
-   "entry_price": 750.0,
-   "last_close": 786.0,
-   "pnl": 4.8
+   "last_close": 213.0,
+   "pnl": -0.7
   },
   {
    "strat": "寬通道下軌",
@@ -2799,8 +2547,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 18.8,
-   "last_close": 19.15,
-   "pnl": 1.86
+   "last_close": 19.05,
+   "pnl": 1.33
   },
   {
    "strat": "寬通道下軌",
@@ -2811,8 +2559,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 164.0,
-   "last_close": 172.0,
-   "pnl": 4.88
+   "last_close": 171.0,
+   "pnl": 4.27
   },
   {
    "strat": "寬通道下軌",
@@ -2823,8 +2571,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 516.0,
-   "last_close": 534.0,
-   "pnl": 3.49
+   "last_close": 526.0,
+   "pnl": 1.94
   },
   {
    "strat": "寬通道下軌",
@@ -2835,8 +2583,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 122.0,
-   "last_close": 126.5,
-   "pnl": 3.69
+   "last_close": 127.5,
+   "pnl": 4.51
   },
   {
    "strat": "寬通道下軌",
@@ -2847,20 +2595,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 56.2,
-   "last_close": 57.9,
-   "pnl": 3.02
-  },
-  {
-   "strat": "寬通道下軌",
-   "code": "6789",
-   "name": "采鈺",
-   "side": "long",
-   "stop_low": 259.5,
-   "signal_date": "2026-12-16",
-   "entry_date": "2026-12-17",
-   "entry_price": 306.0,
-   "last_close": 310.0,
-   "pnl": 1.31
+   "last_close": 57.1,
+   "pnl": 1.6
   },
   {
    "strat": "寬通道下軌",
@@ -2871,20 +2607,8 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 368.5,
-   "last_close": 377.0,
-   "pnl": 2.31
-  },
-  {
-   "strat": "寬通道下軌",
-   "code": "4760",
-   "name": "勤凱",
-   "side": "long",
-   "stop_low": 170.0,
-   "signal_date": "2026-12-16",
-   "entry_date": "2026-12-17",
-   "entry_price": 199.0,
-   "last_close": 206.0,
-   "pnl": 3.52
+   "last_close": 359.0,
+   "pnl": -2.58
   },
   {
    "strat": "寬通道下軌",
@@ -2907,8 +2631,44 @@
    "signal_date": "2026-12-16",
    "entry_date": "2026-12-17",
    "entry_price": 76.5,
-   "last_close": 77.5,
-   "pnl": 1.31
+   "last_close": 77.1,
+   "pnl": 0.78
+  },
+  {
+   "strat": "寬通道下軌",
+   "code": "8932",
+   "name": "智通*",
+   "side": "long",
+   "stop_low": 30.35,
+   "signal_date": "2026-12-17",
+   "entry_date": "2026-12-18",
+   "entry_price": 33.0,
+   "last_close": 30.75,
+   "pnl": -6.82
+  },
+  {
+   "strat": "寬通道下軌",
+   "code": "1410",
+   "name": "南染",
+   "side": "long",
+   "stop_low": 19.95,
+   "signal_date": "2026-12-17",
+   "entry_date": "2026-12-18",
+   "entry_price": 20.35,
+   "last_close": 20.05,
+   "pnl": -1.47
+  },
+  {
+   "strat": "寬通道下軌",
+   "code": "4564",
+   "name": "元翎",
+   "side": "long",
+   "stop_low": 10.5,
+   "signal_date": "2026-12-17",
+   "entry_date": "2026-12-18",
+   "entry_price": 10.6,
+   "last_close": 10.6,
+   "pnl": 0.0
   },
   {
    "strat": "寬通道下軌",
@@ -2916,38 +2676,51 @@
    "name": "瓦城",
    "side": "long",
    "stop_low": null,
-   "signal_date": "2026-12-17",
-   "entry_date": "2026-12-18",
+   "signal_date": "2026-12-18",
+   "entry_date": "2026-12-21",
    "entry_price": null
   },
   {
    "strat": "寬通道下軌",
-   "code": "8932",
-   "name": "智通*",
+   "code": "4972",
+   "name": "湯石照明",
    "side": "long",
    "stop_low": null,
-   "signal_date": "2026-12-17",
-   "entry_date": "2026-12-18",
+   "signal_date": "2026-12-18",
+   "entry_date": "2026-12-21",
    "entry_price": null
   },
   {
-   "strat": "寬通道下軌",
-   "code": "1410",
-   "name": "南染",
+   "strat": "菲比斯105",
+   "code": "6108",
+   "name": "競國",
    "side": "long",
-   "stop_low": null,
-   "signal_date": "2026-12-17",
-   "entry_date": "2026-12-18",
+   "days": 60,
+   "exit_day": "2027-03-25",
+   "signal_date": "2026-12-18",
+   "entry_date": "2026-12-21",
    "entry_price": null
   },
   {
-   "strat": "寬通道下軌",
-   "code": "4564",
-   "name": "元翎",
+   "strat": "菲比斯722",
+   "code": "1402",
+   "name": "遠東新",
    "side": "long",
-   "stop_low": null,
-   "signal_date": "2026-12-17",
-   "entry_date": "2026-12-18",
+   "days": 60,
+   "exit_day": "2027-03-25",
+   "signal_date": "2026-12-18",
+   "entry_date": "2026-12-21",
+   "entry_price": null
+  },
+  {
+   "strat": "菲比斯722",
+   "code": "5880",
+   "name": "合庫金",
+   "side": "long",
+   "days": 60,
+   "exit_day": "2027-03-25",
+   "signal_date": "2026-12-18",
+   "entry_date": "2026-12-21",
    "entry_price": null
   }
  ],
@@ -3966,6 +3739,389 @@
    "close": 45.45,
    "exit_date": "2026-12-17",
    "pnl": 0.55
+  },
+  {
+   "strat": "寬通道下軌",
+   "code": "3354",
+   "name": "律勝",
+   "side": "long",
+   "stop_low": 21.75,
+   "signal_date": "2026-12-15",
+   "entry_date": "2026-12-16",
+   "entry_price": 22.15,
+   "last_close": 24.85,
+   "pnl": 8.58,
+   "reason": "主力(外資+投信)5 日轉賣超 -13 張",
+   "when": "明天開盤賣出",
+   "close": 24.05,
+   "exit_date": "2026-12-18"
+  },
+  {
+   "strat": "寬通道下軌",
+   "code": "7822",
+   "name": "倍利科",
+   "side": "long",
+   "stop_low": 400.5,
+   "signal_date": "2026-12-15",
+   "entry_date": "2026-12-16",
+   "entry_price": 405.0,
+   "last_close": 461.5,
+   "pnl": 11.11,
+   "reason": "主力(外資+投信)5 日轉賣超 -14 張",
+   "when": "明天開盤賣出",
+   "close": 450.0,
+   "exit_date": "2026-12-18"
+  },
+  {
+   "strat": "寬通道下軌",
+   "code": "4989",
+   "name": "榮科",
+   "side": "long",
+   "stop_low": 36.6,
+   "signal_date": "2026-12-15",
+   "entry_date": "2026-12-16",
+   "entry_price": 37.15,
+   "last_close": 40.65,
+   "pnl": 1.62,
+   "reason": "主力(外資+投信)5 日轉賣超 -196 張",
+   "when": "明天開盤賣出",
+   "close": 37.75,
+   "exit_date": "2026-12-18"
+  },
+  {
+   "strat": "寬通道下軌",
+   "code": "3081",
+   "name": "聯亞",
+   "side": "long",
+   "stop_low": 1280.0,
+   "signal_date": "2026-12-15",
+   "entry_date": "2026-12-16",
+   "entry_price": 1330.0,
+   "last_close": 1560.0,
+   "pnl": 12.41,
+   "reason": "主力(外資+投信)5 日轉賣超 -350 張",
+   "when": "明天開盤賣出",
+   "close": 1495.0,
+   "exit_date": "2026-12-18"
+  },
+  {
+   "strat": "寬通道下軌",
+   "code": "3450",
+   "name": "聯鈞",
+   "side": "long",
+   "stop_low": 230.0,
+   "signal_date": "2026-12-15",
+   "entry_date": "2026-12-16",
+   "entry_price": 234.5,
+   "last_close": 267.0,
+   "pnl": 11.3,
+   "reason": "主力(外資+投信)5 日轉賣超 -3 張",
+   "when": "明天開盤賣出",
+   "close": 261.0,
+   "exit_date": "2026-12-18"
+  },
+  {
+   "strat": "寬通道下軌",
+   "code": "4764",
+   "name": "雙鍵",
+   "side": "long",
+   "stop_low": 72.9,
+   "signal_date": "2026-12-15",
+   "entry_date": "2026-12-16",
+   "entry_price": 79.1,
+   "last_close": 79.9,
+   "pnl": -2.4,
+   "reason": "主力(外資+投信)5 日轉賣超 -89 張",
+   "when": "明天開盤賣出",
+   "close": 77.2,
+   "exit_date": "2026-12-18"
+  },
+  {
+   "strat": "寬通道下軌",
+   "code": "3167",
+   "name": "大量",
+   "side": "long",
+   "stop_low": 476.0,
+   "signal_date": "2026-12-15",
+   "entry_date": "2026-12-16",
+   "entry_price": 492.0,
+   "last_close": 573.0,
+   "pnl": 9.15,
+   "reason": "主力(外資+投信)5 日轉賣超 -73 張",
+   "when": "明天開盤賣出",
+   "close": 537.0,
+   "exit_date": "2026-12-18"
+  },
+  {
+   "strat": "寬通道下軌",
+   "code": "6861",
+   "name": "睿生光電",
+   "side": "long",
+   "stop_low": 122.0,
+   "signal_date": "2026-12-15",
+   "entry_date": "2026-12-16",
+   "entry_price": 122.0,
+   "last_close": 143.0,
+   "pnl": 16.39,
+   "reason": "主力(外資+投信)5 日轉賣超 0 張",
+   "when": "明天開盤賣出",
+   "close": 142.0,
+   "exit_date": "2026-12-18"
+  },
+  {
+   "strat": "寬通道下軌",
+   "code": "8043",
+   "name": "蜜望實",
+   "side": "long",
+   "stop_low": 59.3,
+   "signal_date": "2026-12-16",
+   "entry_date": "2026-12-17",
+   "entry_price": 69.7,
+   "last_close": 74.2,
+   "pnl": 11.91,
+   "reason": "主力(外資+投信)5 日轉賣超 -83 張",
+   "when": "明天開盤賣出",
+   "close": 78.0,
+   "exit_date": "2026-12-18"
+  },
+  {
+   "strat": "寬通道下軌",
+   "code": "3048",
+   "name": "益登",
+   "side": "long",
+   "stop_low": 34.1,
+   "signal_date": "2026-12-16",
+   "entry_date": "2026-12-17",
+   "entry_price": 38.0,
+   "last_close": 41.0,
+   "pnl": 7.63,
+   "reason": "主力(外資+投信)5 日轉賣超 -425 張",
+   "when": "明天開盤賣出",
+   "close": 40.9,
+   "exit_date": "2026-12-18"
+  },
+  {
+   "strat": "寬通道下軌",
+   "code": "3338",
+   "name": "泰碩",
+   "side": "long",
+   "stop_low": 33.6,
+   "signal_date": "2026-12-16",
+   "entry_date": "2026-12-17",
+   "entry_price": 37.45,
+   "last_close": 39.1,
+   "pnl": 3.07,
+   "reason": "主力(外資+投信)5 日轉賣超 -5 張",
+   "when": "明天開盤賣出",
+   "close": 38.6,
+   "exit_date": "2026-12-18"
+  },
+  {
+   "strat": "寬通道下軌",
+   "code": "6147",
+   "name": "頎邦",
+   "side": "long",
+   "stop_low": 108.5,
+   "signal_date": "2026-12-16",
+   "entry_date": "2026-12-17",
+   "entry_price": 134.0,
+   "last_close": 136.0,
+   "pnl": 0.0,
+   "reason": "主力(外資+投信)5 日轉賣超 -125 張",
+   "when": "明天開盤賣出",
+   "close": 134.0,
+   "exit_date": "2026-12-18"
+  },
+  {
+   "strat": "寬通道下軌",
+   "code": "8431",
+   "name": "匯鑽科",
+   "side": "long",
+   "stop_low": 34.35,
+   "signal_date": "2026-12-16",
+   "entry_date": "2026-12-17",
+   "entry_price": 38.45,
+   "last_close": 41.0,
+   "pnl": 4.42,
+   "reason": "盤中最高 43 碰到上軌 42.86",
+   "when": "上軌附近賣出(明天開盤或掛上軌價)",
+   "close": 40.15,
+   "exit_date": "2026-12-18"
+  },
+  {
+   "strat": "寬通道下軌",
+   "code": "6739",
+   "name": "竹陞科技",
+   "side": "long",
+   "stop_low": 510.0,
+   "signal_date": "2026-12-16",
+   "entry_date": "2026-12-17",
+   "entry_price": 596.0,
+   "last_close": 653.0,
+   "pnl": 6.71,
+   "reason": "主力(外資+投信)5 日轉賣超 -6 張",
+   "when": "明天開盤賣出",
+   "close": 636.0,
+   "exit_date": "2026-12-18"
+  },
+  {
+   "strat": "寬通道下軌",
+   "code": "6533",
+   "name": "晶心科",
+   "side": "long",
+   "stop_low": 187.0,
+   "signal_date": "2026-12-16",
+   "entry_date": "2026-12-17",
+   "entry_price": 229.5,
+   "last_close": 234.5,
+   "pnl": 6.54,
+   "reason": "盤中最高 255 碰到上軌 249.45",
+   "when": "上軌附近賣出(明天開盤或掛上軌價)",
+   "close": 244.5,
+   "exit_date": "2026-12-18"
+  },
+  {
+   "strat": "寬通道下軌",
+   "code": "7848",
+   "name": "騏億鑫",
+   "side": "long",
+   "stop_low": 180.0,
+   "signal_date": "2026-12-16",
+   "entry_date": "2026-12-17",
+   "entry_price": 200.5,
+   "last_close": 212.0,
+   "pnl": 16.21,
+   "reason": "主力(外資+投信)5 日轉賣超 -5 張",
+   "when": "明天開盤賣出",
+   "close": 233.0,
+   "exit_date": "2026-12-18"
+  },
+  {
+   "strat": "寬通道下軌",
+   "code": "6548",
+   "name": "長科*",
+   "side": "long",
+   "stop_low": 51.8,
+   "signal_date": "2026-12-16",
+   "entry_date": "2026-12-17",
+   "entry_price": 58.7,
+   "last_close": 57.6,
+   "pnl": -2.56,
+   "reason": "主力(外資+投信)5 日轉賣超 -397 張",
+   "when": "明天開盤賣出",
+   "close": 57.2,
+   "exit_date": "2026-12-18"
+  },
+  {
+   "strat": "寬通道下軌",
+   "code": "5498",
+   "name": "凱崴",
+   "side": "long",
+   "stop_low": 31.0,
+   "signal_date": "2026-12-16",
+   "entry_date": "2026-12-17",
+   "entry_price": 36.4,
+   "last_close": 37.75,
+   "pnl": 0.27,
+   "reason": "主力(外資+投信)5 日轉賣超 -61 張",
+   "when": "明天開盤賣出",
+   "close": 36.5,
+   "exit_date": "2026-12-18"
+  },
+  {
+   "strat": "寬通道下軌",
+   "code": "8150",
+   "name": "南茂",
+   "side": "long",
+   "stop_low": 54.5,
+   "signal_date": "2026-12-16",
+   "entry_date": "2026-12-17",
+   "entry_price": 65.2,
+   "last_close": 65.5,
+   "pnl": -2.45,
+   "reason": "主力(外資+投信)5 日轉賣超 -243 張",
+   "when": "明天開盤賣出",
+   "close": 63.6,
+   "exit_date": "2026-12-18"
+  },
+  {
+   "strat": "寬通道下軌",
+   "code": "3406",
+   "name": "玉晶光",
+   "side": "long",
+   "stop_low": 561.0,
+   "signal_date": "2026-12-16",
+   "entry_date": "2026-12-17",
+   "entry_price": 650.0,
+   "last_close": 686.0,
+   "pnl": 4.0,
+   "reason": "主力(外資+投信)5 日轉賣超 -649 張",
+   "when": "明天開盤賣出",
+   "close": 676.0,
+   "exit_date": "2026-12-18"
+  },
+  {
+   "strat": "寬通道下軌",
+   "code": "7610",
+   "name": "聯友金屬-創",
+   "side": "long",
+   "stop_low": 636.0,
+   "signal_date": "2026-12-16",
+   "entry_date": "2026-12-17",
+   "entry_price": 750.0,
+   "last_close": 786.0,
+   "pnl": 1.33,
+   "reason": "主力(外資+投信)5 日轉賣超 -160 張",
+   "when": "明天開盤賣出",
+   "close": 760.0,
+   "exit_date": "2026-12-18"
+  },
+  {
+   "strat": "寬通道下軌",
+   "code": "6789",
+   "name": "采鈺",
+   "side": "long",
+   "stop_low": 259.5,
+   "signal_date": "2026-12-16",
+   "entry_date": "2026-12-17",
+   "entry_price": 306.0,
+   "last_close": 310.0,
+   "pnl": -1.47,
+   "reason": "主力(外資+投信)5 日轉賣超 -14 張",
+   "when": "明天開盤賣出",
+   "close": 301.5,
+   "exit_date": "2026-12-18"
+  },
+  {
+   "strat": "寬通道下軌",
+   "code": "4760",
+   "name": "勤凱",
+   "side": "long",
+   "stop_low": 170.0,
+   "signal_date": "2026-12-16",
+   "entry_date": "2026-12-17",
+   "entry_price": 199.0,
+   "last_close": 206.0,
+   "pnl": 1.76,
+   "reason": "主力(外資+投信)5 日轉賣超 -65 張",
+   "when": "明天開盤賣出",
+   "close": 202.5,
+   "exit_date": "2026-12-18"
+  },
+  {
+   "strat": "寬通道下軌",
+   "code": "2729",
+   "name": "瓦城",
+   "side": "long",
+   "stop_low": 120.0,
+   "signal_date": "2026-12-17",
+   "entry_date": "2026-12-18",
+   "entry_price": 119.5,
+   "reason": "收盤 115 跌破進場前低 120.0",
+   "when": "明天開盤賣出",
+   "close": 115.0,
+   "exit_date": "2026-12-18",
+   "pnl": -3.77
   }
  ]
 }
