@@ -1866,7 +1866,8 @@
    "entry_date": "2026-12-22",
    "entry_price": 18.2,
    "last_close": 18.7,
-   "pnl": 2.75
+   "pnl": 2.75,
+   "partial_sent": true
   },
   {
    "strat": "開布林",
@@ -1877,7 +1878,8 @@
    "entry_date": "2026-12-22",
    "entry_price": 81.9,
    "last_close": 82.9,
-   "pnl": 1.22
+   "pnl": 1.22,
+   "partial_sent": true
   },
   {
    "strat": "菲比斯722",
@@ -1945,20 +1947,24 @@
    "code": "5274",
    "name": "信驊",
    "side": "long",
-   "stop_low": null,
+   "stop_low": 9560.0,
    "signal_date": "2026-12-24",
    "entry_date": "2026-12-25",
-   "entry_price": null
+   "entry_price": 10620.0,
+   "last_close": 9650.0,
+   "pnl": -9.13
   },
   {
    "strat": "寬通道下軌",
    "code": "4564",
    "name": "元翎",
    "side": "long",
-   "stop_low": null,
+   "stop_low": 9.43,
    "signal_date": "2026-12-24",
    "entry_date": "2026-12-25",
-   "entry_price": null
+   "entry_price": 9.86,
+   "last_close": 9.58,
+   "pnl": -2.84
   }
  ],
  "closed": [
